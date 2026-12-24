@@ -1,0 +1,4322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AEROCHILL™ // 16-BIT CLIMATE QUEST</title>
+  <style>
+    /* ===================================================================== */
+    /* 100% LOCAL, SELF-CONTAINED 16-BIT PIXEL ART CSS (Zero External CDNs)  */
+    /* ===================================================================== */
+    :root {
+      --px-bg: #0b1021;
+      --px-bg2: #111831;
+      --px-panel: #192240;
+      --px-panel-hi: #2e3d6b;
+      --px-panel-lo: #0f152a;
+      --px-well: #0a0f1f;
+      --px-ink: #050711;
+      --px-white: #f2f7ff;
+      --px-muted: #8ea4cc;
+      --px-dim: #6d82aa;
+      --px-cyan: #48e5ff;
+      --px-cyan-hi: #b5f6ff;
+      --px-cyan-lo: #128ea8;
+      --px-mint: #4dff88;
+      --px-mint-hi: #b0ffcc;
+      --px-mint-lo: #159442;
+      --px-gold: #ffd147;
+      --px-gold-hi: #fff0a8;
+      --px-gold-lo: #b57f0b;
+      --px-red: #ff4769;
+      --px-red-hi: #ffa3b5;
+      --px-red-lo: #9c1632;
+      --px-violet: #b77dff;
+      --px-violet-lo: #6c35b8;
+      --px-orange: #ff8c2e;
+    }
+
+    * {
+      box-sizing: border-box;
+      border-radius: 0 !important;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: var(--px-bg);
+      color: var(--px-white);
+      font-family: "Silkscreen", "Press Start 2P", "Courier New", "Lucida Console", ui-monospace, monospace;
+      font-size: 14px;
+      line-height: 1.35;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+    button, input, select { font-family: inherit; }
+
+    /* Pixel checkerboard twilight backdrop */
+    .px-world-bg {
+      background-color: var(--px-bg);
+      background-image:
+        linear-gradient(45deg, rgba(72, 229, 255, 0.03) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(72, 229, 255, 0.03) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(77, 255, 136, 0.025) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(77, 255, 136, 0.025) 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+
+    /* Light scanlines (edges remain sharp) */
+    .px-scanlines {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 3px,
+        rgba(0, 0, 0, 0.14) 3px,
+        rgba(0, 0, 0, 0.14) 4px
+      );
+    }
+
+    /* Layout & utility primitives */
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-start { justify-content: flex-start; }
+    .shrink-0 { flex-shrink: 0; }
+    .flex-1 { flex: 1 1 0%; }
+    .min-w-0 { min-width: 0; }
+    .w-full { width: 100%; }
+    .h-full { height: 100%; }
+    .min-h-screen { min-height: 100vh; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .fixed { position: fixed; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .z-0 { z-index: 0; }
+    .z-10 { z-index: 10; }
+    .z-20 { z-index: 20; }
+    .z-50 { z-index: 50; }
+    .z-120 { z-index: 120; }
+    .z-130 { z-index: 130; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .pointer-events-none { pointer-events: none; }
+    .pointer-events-auto { pointer-events: auto; }
+    .cursor-pointer { cursor: pointer; }
+    .touch-none { touch-action: none; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .my-auto { margin-top: auto; margin-bottom: auto; }
+
+    /* Max-widths */
+    .max-w-sm { max-width: 24rem; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-lg { max-width: 32rem; }
+    .max-w-xl { max-width: 36rem; }
+    .max-w-2xl { max-width: 42rem; }
+    .max-w-4xl { max-width: 56rem; }
+    .max-w-6xl { max-width: 72rem; }
+
+    /* Gaps */
+    .gap-1 { gap: 4px; }
+    .gap-1-5 { gap: 6px; }
+    .gap-2 { gap: 8px; }
+    .gap-2-5 { gap: 10px; }
+    .gap-3 { gap: 12px; }
+    .gap-3-5 { gap: 14px; }
+    .gap-4 { gap: 16px; }
+
+    /* Padding & Margin helpers */
+    .p-1 { padding: 4px; }
+    .p-1-5 { padding: 6px; }
+    .p-2 { padding: 8px; }
+    .p-2-5 { padding: 10px; }
+    .p-3 { padding: 12px; }
+    .p-3-5 { padding: 14px; }
+    .p-4 { padding: 16px; }
+    .p-5 { padding: 20px; }
+    .px-1-5 { padding-left: 6px; padding-right: 6px; }
+    .px-2 { padding-left: 8px; padding-right: 8px; }
+    .px-2-5 { padding-left: 10px; padding-right: 10px; }
+    .px-3 { padding-left: 12px; padding-right: 12px; }
+    .px-3-5 { padding-left: 14px; padding-right: 14px; }
+    .px-4 { padding-left: 16px; padding-right: 16px; }
+    .px-5 { padding-left: 20px; padding-right: 20px; }
+    .px-7 { padding-left: 28px; padding-right: 28px; }
+    .py-1 { padding-top: 4px; padding-bottom: 4px; }
+    .py-1-5 { padding-top: 6px; padding-bottom: 6px; }
+    .py-2 { padding-top: 8px; padding-bottom: 8px; }
+    .py-2-5 { padding-top: 10px; padding-bottom: 10px; }
+    .py-3 { padding-top: 12px; padding-bottom: 12px; }
+    .py-3-5 { padding-top: 14px; padding-bottom: 14px; }
+    .pb-2 { padding-bottom: 8px; }
+    .pb-20 { padding-bottom: 80px; }
+    .pt-1 { padding-top: 4px; }
+    .pr-1 { padding-right: 4px; }
+    .mt-0-5 { margin-top: 2px; }
+    .mt-1 { margin-top: 4px; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mb-1-5 { margin-bottom: 6px; }
+
+    /* Vertical stacks */
+    .stack-1 > * + * { margin-top: 4px; }
+    .stack-1-5 > * + * { margin-top: 6px; }
+    .stack-2 > * + * { margin-top: 8px; }
+    .stack-2-5 > * + * { margin-top: 10px; }
+    .stack-3 > * + * { margin-top: 12px; }
+    .stack-4 > * + * { margin-top: 16px; }
+    .stack-5 > * + * { margin-top: 20px; }
+
+    /* Typography (11px minimum floor for crisp legibility) */
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .text-9 { font-size: 11px; }
+    .text-10 { font-size: 11px; }
+    .text-11 { font-size: 11px; }
+    .text-xs { font-size: 12px; }
+    .text-sm { font-size: 14px; }
+    .text-base { font-size: 16px; }
+    .text-lg { font-size: 18px; }
+    .text-xl { font-size: 20px; }
+    .text-2xl { font-size: 24px; }
+    .text-3xl { font-size: 28px; }
+    .font-bold { font-weight: 700; }
+    .font-black { font-weight: 900; }
+    .uppercase { text-transform: uppercase; }
+    .normal-case { text-transform: none; }
+    .tracking-wide { letter-spacing: 0.04em; }
+    .tracking-wider { letter-spacing: 0.07em; }
+    .tracking-widest { letter-spacing: 0.12em; }
+    .leading-tight { line-height: 1.2; }
+    .leading-snug { line-height: 1.32; }
+    .leading-relaxed { line-height: 1.5; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* Colors */
+    .text-white { color: var(--px-white); }
+    .text-muted { color: var(--px-muted); }
+    .text-dim { color: var(--px-dim); }
+    .text-cyan { color: var(--px-cyan); }
+    .text-cyan-hi { color: var(--px-cyan-hi); }
+    .text-mint { color: var(--px-mint); }
+    .text-mint-hi { color: #e6fff0; }
+    .text-gold { color: var(--px-gold); }
+    .text-red { color: var(--px-red); }
+    .text-pink { color: #ffa3b5; }
+    .text-violet { color: var(--px-violet); }
+    .text-ink { color: var(--px-ink); }
+    .text-deep-cyan { color: #05232e; }
+    .bg-well { background-color: var(--px-well); }
+    .bg-panel { background-color: var(--px-panel); }
+    .bg-mint-dark { background-color: #132829; }
+    .bg-red-dark { background-color: #2b1322; }
+    .bg-gold-dark { background-color: #2d2308; }
+    .bg-cyan { background-color: var(--px-cyan); }
+    .bg-mint { background-color: var(--px-mint); }
+    .bg-gold { background-color: var(--px-gold); }
+    .bg-red { background-color: var(--px-red); }
+    .bg-violet { background-color: var(--px-violet); }
+    .bg-orange { background-color: var(--px-orange); }
+
+    /* Responsive Grids */
+    .grid { display: grid; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .grid-units { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .grid-hub-top { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .grid-ac-inner { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: center; }
+    .grid-readouts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .grid-settings { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .grid-picker { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .grid-receipt { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .span-readout-full { grid-column: span 2 / span 2; }
+
+    /* Specific responsive screens */
+    .screen-wrap {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .dodge-arena {
+      position: relative;
+      height: 410px;
+      overflow: hidden;
+      padding: 12px;
+    }
+    .shield-pip {
+      width: 12px;
+      height: 12px;
+      border: 2px solid var(--px-ink);
+      background: var(--px-cyan);
+      display: inline-block;
+      box-shadow: inset 2px 2px 0 var(--px-cyan-hi);
+    }
+    .shield-pip.cracked {
+      background: #1a2442;
+      box-shadow: inset 2px 2px 0 #0a0f1f;
+      opacity: 0.45;
+    }
+    .pwr-led {
+      width: 8px;
+      height: 8px;
+      border: 1px solid var(--px-ink);
+      background: var(--px-mint);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .pwr-led.off {
+      background: #1a2442;
+      animation: none;
+    }
+    .boot-wrap {
+      position: absolute;
+      bottom: 72px;
+      left: 14px;
+      right: 14px;
+      z-index: 20;
+    }
+    .dodge-footer {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 20;
+    }
+    .ac-unit-frame {
+      width: 100%;
+      max-width: 260px;
+      background: #dbe7fa;
+      border: 4px solid var(--px-ink);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: inset 3px 3px 0 #ffffff, inset -3px -3px 0 #8aa2c8, 0 5px 0 var(--px-ink);
+    }
+    .ac-lcd-well {
+      background: #081520;
+      border: 2px solid var(--px-ink);
+      padding: 8px;
+      text-align: center;
+      box-shadow: inset 2px 2px 0 #02060a;
+    }
+    .ac-lcd-text {
+      font-weight: 900;
+      font-size: 21px;
+      color: var(--px-cyan);
+      letter-spacing: 0.06em;
+      text-shadow: 0 0 8px rgba(72, 229, 255, 0.45);
+    }
+    .ac-louver-slot {
+      width: 100%;
+      height: 16px;
+      background: #1c2842;
+      border: 2px solid var(--px-ink);
+      display: flex;
+      align-items: center;
+      padding: 0 6px;
+      overflow: hidden;
+    }
+    .ac-louver-blade {
+      width: 100%;
+      height: 6px;
+      background: var(--px-cyan);
+      border: 1px solid var(--px-ink);
+      transition: transform 0.15s steps(4);
+    }
+
+    /* Modals & Toasts */
+    .px-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 17, 0.9);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow-y: auto;
+    }
+    .px-toast {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 130;
+      padding: 14px;
+      max-width: 24rem;
+      width: 92vw;
+    }
+    .px-border-b {
+      border-bottom: 2px solid var(--px-ink);
+    }
+    .px-border-b-thick {
+      border-bottom: 4px solid var(--px-ink);
+    }
+    .px-wordmark-svg {
+      width: 100%;
+      max-width: 540px;
+      height: auto;
+    }
+    .px-canvas {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      border: 3px solid var(--px-ink);
+      box-shadow: inset 2px 2px 0 #04060d, 0 4px 0 var(--px-ink);
+      background-color: #080d1a;
+      max-width: 100%;
+      display: block;
+    }
+    .pipe-cell {
+      width: 54px;
+      height: 54px;
+      border: 2px solid var(--px-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    .pipe-svg { width: 46px; height: 46px; }
+    .mem-card { height: 64px; font-size: 18px; }
+    .slide-tile { height: 78px; }
+    .slide-empty { height: 78px; background: #050711; border: 2px dashed #2a3b5c; }
+    .whack-cell { height: 78px; }
+    .simon-btn { height: 92px; }
+    .reflex-pad {
+      width: 176px;
+      height: 176px;
+      border: 4px solid var(--px-ink);
+      font-weight: 900;
+      font-size: 16px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 8px 0 var(--px-ink), inset 6px 6px 0 rgba(255,255,255,0.35), inset -6px -6px 0 rgba(0,0,0,0.35);
+    }
+    .merge-tile {
+      height: 56px;
+      border: 2px solid var(--px-ink);
+      font-weight: 900;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .picker-scroll { max-height: 65vh; overflow-y: auto; padding-right: 4px; }
+    .fan-badge-box { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .btn-square-lg { width: 48px; height: 48px; font-size: 18px; }
+    .dpad-btn { width: 44px; height: 36px; font-size: 12px; }
+    .modal-close-btn { padding: 4px 10px; font-size: 12px; }
+
+    /* Breakpoints */
+    @media (min-width: 640px) {
+      .screen-wrap { padding: 24px; }
+      .dodge-arena { height: 380px; }
+      .grid-units { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-readouts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .span-readout-full { grid-column: span 3 / span 3; }
+      .grid-settings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-picker { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-receipt { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pipe-cell { width: 64px; height: 64px; }
+      .pipe-svg { width: 54px; height: 54px; }
+      .mem-card { height: 76px; }
+      .px-toast { left: auto; right: 16px; transform: none; width: auto; }
+      .ac-lcd-text { font-size: 24px; }
+    }
+    @media (min-width: 768px) {
+      .grid-ac-inner { grid-template-columns: 5fr 7fr; }
+    }
+    @media (min-width: 1024px) {
+      .grid-units { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-hub-top { grid-template-columns: 8fr 4fr; }
+      .grid-settings { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    /* Crisp pixel typography helpers */
+    .px-title {
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-shadow: 2px 2px 0 var(--px-ink);
+    }
+    .px-shadow-sm { text-shadow: 1px 1px 0 var(--px-ink); }
+
+    /* Hard pixel window panels */
+    .px-panel {
+      background-color: var(--px-panel);
+      border: 3px solid var(--px-ink);
+      box-shadow:
+        0 6px 0 0 var(--px-ink),
+        inset 3px 3px 0 0 var(--px-panel-hi),
+        inset -3px -3px 0 0 var(--px-panel-lo);
+    }
+    .px-panel-mint {
+      background-color: #132829;
+      border: 3px solid var(--px-ink);
+      box-shadow:
+        0 6px 0 0 var(--px-ink),
+        inset 3px 3px 0 0 #2e7356,
+        inset -3px -3px 0 0 #0a1718;
+    }
+    .px-panel-gold {
+      background-color: #261f0b;
+      border: 3px solid var(--px-ink);
+      box-shadow:
+        0 6px 0 0 var(--px-ink),
+        inset 3px 3px 0 0 #82651a,
+        inset -3px -3px 0 0 #140f04;
+    }
+    .px-well {
+      background-color: var(--px-well);
+      border: 3px solid var(--px-ink);
+      box-shadow:
+        inset 3px 3px 0 0 #03050c,
+        inset -2px -2px 0 0 #253359;
+    }
+
+    /* Chunky pixel buttons */
+    .px-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border: 3px solid var(--px-ink);
+      cursor: pointer;
+      user-select: none;
+      text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.55);
+      transition: transform 0.05s steps(2), filter 0.08s steps(2);
+      position: relative;
+      box-shadow:
+        0 4px 0 0 var(--px-ink),
+        inset 3px 3px 0 0 var(--btn-hi, #42558f),
+        inset -3px -3px 0 0 var(--btn-lo, #121a33);
+      background-color: var(--btn-bg, #243054);
+      color: var(--btn-fg, var(--px-white));
+    }
+    .px-btn:hover:not(:disabled) { filter: brightness(1.12); }
+    .px-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow:
+        0 1px 0 0 var(--px-ink),
+        inset 2px 2px 0 0 var(--btn-lo, #121a33),
+        inset -2px -2px 0 0 var(--btn-hi, #42558f);
+    }
+    .px-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      filter: grayscale(0.45);
+    }
+    .px-btn-cyan   { --btn-bg: var(--px-cyan);   --btn-hi: var(--px-cyan-hi); --btn-lo: var(--px-cyan-lo); --btn-fg: var(--px-ink); text-shadow: none; }
+    .px-btn-mint   { --btn-bg: var(--px-mint);   --btn-hi: var(--px-mint-hi); --btn-lo: var(--px-mint-lo); --btn-fg: var(--px-ink); text-shadow: none; }
+    .px-btn-gold   { --btn-bg: var(--px-gold);   --btn-hi: var(--px-gold-hi); --btn-lo: var(--px-gold-lo); --btn-fg: var(--px-ink); text-shadow: none; }
+    .px-btn-red    { --btn-bg: var(--px-red);    --btn-hi: var(--px-red-hi);  --btn-lo: var(--px-red-lo);  --btn-fg: var(--px-white); }
+    .px-btn-violet { --btn-bg: var(--px-violet); --btn-hi: #dcc0ff;           --btn-lo: var(--px-violet-lo); --btn-fg: var(--px-ink); text-shadow: none; }
+    .px-btn-slate  { --btn-bg: #263357;          --btn-hi: #41558a;           --btn-lo: #141c33;           --btn-fg: var(--px-white); }
+
+    /* Retro Select */
+    .px-select {
+      appearance: none;
+      background-color: var(--px-well);
+      color: var(--px-cyan);
+      border: 3px solid var(--px-ink);
+      box-shadow: inset 2px 2px 0 #04060d, inset -2px -2px 0 #2b3a66;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 6px 28px 6px 10px;
+      cursor: pointer;
+      background-image: linear-gradient(45deg, transparent 50%, #48e5ff 50%), linear-gradient(135deg, #48e5ff 50%, transparent 50%);
+      background-position: calc(100% - 14px) 52%, calc(100% - 8px) 52%;
+      background-size: 6px 6px, 6px 6px;
+      background-repeat: no-repeat;
+    }
+
+    /* Retro Range Slider */
+    input[type="range"].px-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 16px;
+      background: var(--px-well);
+      border: 3px solid var(--px-ink);
+      box-shadow: inset 2px 2px 0 #03040a, inset -2px -2px 0 #26345c;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].px-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 26px;
+      background: var(--px-cyan);
+      border: 3px solid var(--px-ink);
+      box-shadow: inset 2px 2px 0 var(--px-cyan-hi), inset -2px -2px 0 var(--px-cyan-lo);
+      cursor: pointer;
+    }
+    input[type="range"].px-slider::-moz-range-thumb {
+      width: 22px;
+      height: 26px;
+      background: var(--px-cyan);
+      border: 3px solid var(--px-ink);
+      border-radius: 0;
+      box-shadow: inset 2px 2px 0 var(--px-cyan-hi), inset -2px -2px 0 var(--px-cyan-lo);
+      cursor: pointer;
+    }
+
+    /* Segmented Pixel Progress Bar */
+    .px-bar {
+      height: 16px;
+      background: var(--px-well);
+      border: 3px solid var(--px-ink);
+      padding: 2px;
+    }
+    .px-bar-fill {
+      height: 100%;
+      background-image: repeating-linear-gradient(
+        to right,
+        currentColor 0px,
+        currentColor 8px,
+        rgba(0, 0, 0, 0.35) 8px,
+        rgba(0, 0, 0, 0.35) 10px
+      );
+      transition: width 0.15s steps(6);
+    }
+
+    /* Pixel Chip */
+    .px-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border: 2px solid var(--px-ink);
+      box-shadow: 2px 2px 0 var(--px-ink);
+    }
+
+    .px-number-input {
+      background: var(--px-well);
+      border: 3px solid var(--px-ink);
+      color: var(--px-gold);
+      box-shadow: inset 3px 3px 0 #04060d;
+      font-weight: 900;
+    }
+
+    .px-sprite {
+      display: inline-block;
+      vertical-align: middle;
+      shape-rendering: crispEdges;
+      flex-shrink: 0;
+    }
+
+    /* Merge tile shades */
+    .mt-0   { background: #0c1326; color: transparent; border-color: #18223d; }
+    .mt-2   { background: #2a3960; color: #f2f7ff; }
+    .mt-4   { background: #128ea8; color: #f2f7ff; }
+    .mt-8   { background: #48e5ff; color: #050711; }
+    .mt-16  { background: #4dff88; color: #050711; }
+    .mt-32  { background: #ffd147; color: #050711; }
+    .mt-64  { background: #ff8c2e; color: #050711; }
+    .mt-128 { background: #ff4769; color: #f2f7ff; border-color: #f2f7ff; }
+
+    /* Stepped Pixel Animations */
+    @keyframes px-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    @keyframes px-spin-step { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes px-shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    @keyframes px-breeze { 0% { transform: translateY(-4px); opacity: 0; } 35% { opacity: 1; } 100% { transform: translateY(14px); opacity: 0; } }
+    @keyframes px-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.2; } }
+    @keyframes px-pop { 0% { transform: scale(0.92); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    @keyframes px-confetti { 0% { transform: translateY(-16px) rotate(0deg); opacity: 1; } 100% { transform: translateY(460px) rotate(360deg); opacity: 0; } }
+    @keyframes px-star-twinkle { 0%, 100% { opacity: 0.9; } 50% { opacity: 0.25; } }
+    @keyframes px-glitch-swap {
+      0%, 100% { transform: translate(0, 0); filter: none; }
+      25% { transform: translate(-4px, 2px); filter: hue-rotate(90deg); }
+      50% { transform: translate(4px, -2px); filter: brightness(1.8); }
+      75% { transform: translate(-2px, -2px); }
+    }
+
+    .anim-bob { animation: px-bob 1.2s steps(2) infinite; }
+    .anim-spin-slow { animation: px-spin-step 1.8s steps(4) infinite; }
+    .anim-spin-fast { animation: px-spin-step 0.45s steps(4) infinite; }
+    .anim-shake { animation: px-shake 0.36s steps(5); }
+    .anim-breeze { animation: px-breeze 0.9s steps(5) infinite; }
+    .anim-blink { animation: px-blink 0.9s steps(1) infinite; }
+    .anim-pop { animation: px-pop 0.16s steps(3); }
+    .anim-swap { animation: px-glitch-swap 0.35s steps(4); }
+
+    .simon-lit {
+      filter: brightness(1.85) saturate(1.4) !important;
+      transform: translateY(2px);
+      outline: 3px solid #ffffff;
+    }
+
+    .px-confetti {
+      position: fixed;
+      top: 0;
+      width: 10px;
+      height: 10px;
+      border: 2px solid var(--px-ink);
+      pointer-events: none;
+      z-index: 120;
+      animation: px-confetti 1.4s steps(16) forwards;
+    }
+
+    .px-star {
+      position: fixed;
+      width: 4px;
+      height: 4px;
+      pointer-events: none;
+      z-index: 0;
+      animation: px-star-twinkle 2.4s steps(2) infinite;
+    }
+
+    /* Pixel Speech Bubble Pointer Accent */
+    .speech-bubble {
+      position: relative;
+      border: 3px solid var(--px-ink);
+      background: var(--px-well);
+      box-shadow: inset 3px 3px 0 #03050c, inset -2px -2px 0 #253359;
+    }
+
+    /* Temperature-Reactive Screen Edge FX */
+    #thermal-fx {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 85;
+      transition: box-shadow 0.35s steps(4), opacity 0.35s steps(4);
+      opacity: 0;
+    }
+    .inverter-dim {
+      position: absolute;
+      inset: 0;
+      background: rgba(5, 7, 17, 0.72);
+      z-index: 15;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .fx-off .px-scanlines,
+    .fx-off #thermal-fx,
+    .fx-off #star-layer {
+      display: none !important;
+    }
+    .fx-off .anim-bob,
+    .fx-off .anim-spin-slow,
+    .fx-off .anim-spin-fast,
+    .fx-off .anim-breeze,
+    .fx-off .anim-blink {
+      animation: none !important;
+    }
+  </style>
+</head>
+<body class="px-world-bg">
+
+  <div id="star-layer" aria-hidden="true"></div>
+  <div id="thermal-fx" aria-hidden="true"></div>
+  <div class="px-scanlines" aria-hidden="true"></div>
+  <div id="confetti-layer" class="fixed inset-0 pointer-events-none z-120 overflow-hidden"></div>
+
+  <!-- ===================================================================== -->
+  <!-- SCREEN 1: WELCOME SCREEN (Obscure Temperature Unit Selection)         -->
+  <!-- ===================================================================== -->
+  <section id="screen-welcome" class="screen-wrap">
+    <div class="max-w-4xl w-full stack-5 anim-pop">
+
+      <div class="text-center stack-3">
+        <div class="flex justify-center">
+          <span class="px-chip bg-panel text-cyan">
+            <span data-sprite="snow" data-size="14"></span>
+            <span>CARTRIDGE v10.0 // SELF-CONTAINED</span>
+          </span>
+        </div>
+
+        <div id="hero-wordmark" class="flex justify-center overflow-x-auto py-1"></div>
+
+        <p class="text-xs text-muted max-w-xl mx-auto uppercase tracking-wide leading-relaxed">
+          THE SMART AC THAT JUDGES YOUR LIFE CHOICES.<br />
+          PICK AN 18TH-CENTURY SCALE TO BEGIN YOUR SUFFERING.
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-2 pt-1">
+          <button onclick="showBannedToast('CELSIUS')" class="px-chip bg-red-dark text-pink cursor-pointer">
+            <span>✕ °C CELSIUS [BANNED]</span>
+          </button>
+          <button onclick="showBannedToast('FAHRENHEIT')" class="px-chip bg-red-dark text-pink cursor-pointer">
+            <span>✕ °F FAHRENHEIT [DELET3D]</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="px-panel p-4 stack-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-border-b pb-2">
+          <h2 class="px-title text-xs text-gold flex items-center gap-2">
+            <span data-sprite="thermo" data-size="18"></span>
+            <span>SELECT TEMPERATURE SCALE</span>
+          </h2>
+          <span class="text-11 text-muted uppercase">REAL THERMODYNAMIC MATH</span>
+        </div>
+
+        <div id="unit-grid" class="grid-units"></div>
+
+        <div class="speech-bubble p-3 flex items-center gap-3">
+          <span class="anim-bob shrink-0" data-bestie-avatar="true" data-sprite="ozone" data-size="38"></span>
+          <p id="unit-quip-text" class="text-xs text-cyan-hi leading-snug"></p>
+        </div>
+
+        <button id="welcome-next-btn" onclick="goToPowerGate()" disabled class="px-btn px-btn-slate w-full py-3-5 text-xs">
+          [ PICK A UNIT TO INSERT COIN ]
+        </button>
+      </div>
+
+      <p class="text-center text-11 text-dim uppercase tracking-wider">
+        ★ 8 MINI-GAMES + 3-GOAL BOSS + 6 HIDDEN ACHIEVEMENTS ★
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SCREEN 2: THE 5× SHIFTING POWER BUTTON (SHIELD + DISGUISES + HOLD)    -->
+  <!-- ===================================================================== -->
+  <section id="screen-power" class="hidden screen-wrap">
+    <div class="max-w-2xl w-full stack-4 anim-pop">
+      <div class="text-center stack-2">
+        <div class="flex justify-center gap-2 flex-wrap">
+          <span class="px-chip bg-mint-dark text-mint">
+            <span>SCALE:</span>
+            <strong id="power-unit-chip">RANKINE (°R)</strong>
+          </span>
+          <span class="px-chip bg-red-dark text-gold">STAGE 1-1</span>
+        </div>
+        <h2 class="px-title text-xl text-white">BREAK THE SHIELD &amp; BOOT AC</h2>
+        <p class="text-xs text-muted uppercase">5 SHIFTS + DISGUISES. THEN HOLD THE GREEN-LED SWITCH.</p>
+      </div>
+
+      <div id="dodge-arena" class="px-panel dodge-arena">
+        <div class="flex flex-wrap justify-between items-center gap-2 pointer-events-none relative z-20">
+          <span class="px-chip bg-well text-cyan flex items-center gap-1-5">
+            <span>SHIELD:</span>
+            <span id="shield-pips" class="inline-flex items-center gap-1"></span>
+            <span id="dodge-counter">5/5</span>
+          </span>
+          <div class="flex items-center gap-2 pointer-events-auto">
+            <button onclick="cancelPowerHold(); openEcoEnding();" class="px-btn px-btn-slate px-2-5 py-1 text-11" title="Skip the AC and open a window!">
+              <span data-sprite="window" data-size="14"></span>
+              <span>NAH, STAY WARM</span>
+            </button>
+            <button onclick="backToWelcome()" class="px-btn px-btn-slate px-2-5 py-1 text-11">
+              ◀ UNIT
+            </button>
+          </div>
+        </div>
+
+        <div id="decoy-layer" class="absolute inset-0 pointer-events-none"></div>
+        <div id="inverter-dim" class="hidden inverter-dim">
+          <span class="px-chip bg-gold text-ink">⚡ GRID DROP — INVERTER ACTIVE</span>
+        </div>
+
+        <button id="elusive-power-btn"
+          onmouseenter="dodgePowerBtn('hover')"
+          onpointerdown="handlePowerDown(event)"
+          onpointerup="handlePowerUp()"
+          onpointerleave="handlePowerUp()"
+          onpointercancel="handlePowerUp()"
+          onkeydown="if((event.code==='Space'||event.code==='Enter')&&!event.repeat)handlePowerDown(event)"
+          onkeyup="if(event.code==='Space'||event.code==='Enter')handlePowerUp()"
+          class="px-btn px-btn-mint px-4 py-3 text-xs absolute z-10 touch-none"
+          style="left: 50%; top: 44%; transform: translate(-50%, -50%);">
+          <span id="real-pwr-led" class="pwr-led anim-blink"></span>
+          <span data-sprite="bolt" data-size="16"></span>
+          <span id="elusive-power-label">POWER ON</span>
+        </button>
+
+        <!-- Stabilizer Boot Hold Bar (appears after shield breaks on jump #5!) -->
+        <div id="boot-bar-wrap" class="hidden boot-wrap px-well p-2 stack-1">
+          <div class="flex justify-between items-center text-11 font-black uppercase">
+            <span id="boot-label" class="text-gold">HOLD GREEN-LED SWITCH TO BOOT!</span>
+            <span id="boot-pct" class="text-cyan">0%</span>
+          </div>
+          <div class="px-bar">
+            <div id="boot-bar-fill" class="px-bar-fill text-gold" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="dodge-footer speech-bubble px-3 py-2-5 flex items-center gap-2-5 pointer-events-none">
+          <span class="shrink-0" data-bestie-avatar="true" data-sprite="ozoneEvil" data-size="30"></span>
+          <span id="dodge-quip" class="text-11 text-white leading-snug"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SCREEN 3: OZONE ETHICS QUIZ (5 QUESTIONS • 3 HP • RUTHLESS MOCKERY)   -->
+  <!-- ===================================================================== -->
+  <section id="screen-quiz" class="hidden screen-wrap">
+    <div class="max-w-xl w-full stack-4 anim-pop">
+      <div class="text-center stack-2">
+        <span class="px-chip bg-red-dark text-red">
+          <span data-sprite="skull" data-size="14"></span>
+          <span>STAGE 1-2 // OZONE TRIAL</span>
+        </span>
+        <h2 class="px-title text-xl text-white">PROVE YOU LOVE THE SKY</h2>
+        <p class="text-xs text-muted uppercase">3 HEARTS. LOSE THEM ALL = RESTART FROM Q1.</p>
+      </div>
+
+      <div id="quiz-card" class="px-panel-mint p-4 stack-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span id="quiz-step-label" class="px-chip bg-well text-mint">Q 1 / 5</span>
+          <div class="flex items-center gap-2">
+            <span id="quiz-hearts" class="flex items-center gap-1" title="Hearts left"></span>
+            <span id="shame-meter" class="px-chip bg-red-dark text-pink">
+              <span data-sprite="bear" data-size="14"></span>
+              <span id="shame-val">0</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="px-bar">
+          <div id="quiz-progress-bar" class="px-bar-fill text-mint" style="width: 20%"></div>
+        </div>
+
+        <div class="px-well p-3-5 flex items-start gap-3">
+          <span class="shrink-0" data-bestie-avatar="true" data-sprite="ozoneEvil" data-size="32"></span>
+          <h3 id="quiz-q-text" class="text-sm font-black text-white leading-snug"></h3>
+        </div>
+
+        <div id="quiz-opts" class="stack-2-5"></div>
+
+        <div id="quiz-roast-box" class="hidden px-well p-3-5 stack-1">
+          <div id="quiz-roast-title" class="text-xs font-black uppercase tracking-wider"></div>
+          <p id="quiz-roast-msg" class="text-xs leading-snug"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SCREEN 4: MAIN AEROCHILL PIXEL DASHBOARD                              -->
+  <!-- ===================================================================== -->
+  <section id="screen-main" class="hidden relative z-10 min-h-screen p-3 pb-20">
+    <div class="max-w-6xl mx-auto stack-4">
+
+      <!-- TOP PIXEL HUD BAR -->
+      <header class="px-panel p-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="fan-badge-box px-well">
+            <span id="header-fan-icon" class="inline-block anim-spin-slow" data-sprite="fan" data-size="30"></span>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="px-title text-base text-white">AEROCHILL™ HUB</h1>
+              <span class="px-chip bg-mint-dark text-mint">
+                <span data-sprite="ozone" data-size="14"></span> BESTIE
+              </span>
+              <span id="games-won-badge" class="px-chip bg-well text-cyan">W:0</span>
+              <span id="games-lost-badge" class="px-chip bg-red-dark text-red">L:0</span>
+              <span id="streak-badge" class="px-chip bg-gold-dark text-gold">★0</span>
+            </div>
+            <p class="text-11 text-muted mt-1 uppercase">
+              SCALE: <strong id="hdr-scale-name" class="text-cyan">RANKINE (°R)</strong>
+              <span id="hdr-delisle-note" class="text-gold hidden"> // INVERTED: HIGHER = COLDER!</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="quick-unit-switch" onchange="switchUnitLive(this.value)" class="px-select text-xs" title="Switch Scale">
+            <option value="rankine">°R RANKINE</option>
+            <option value="reaumur">°Ré RÉAUMUR</option>
+            <option value="romer">°Rø RØMER</option>
+            <option value="newton">°N NEWTON</option>
+            <option value="delisle">°De DELISLE</option>
+          </select>
+
+          <button onclick="openEcoEnding()" class="px-btn px-btn-mint px-2-5 py-1-5 text-11" title="Wait... maybe just open a window?">
+            <span data-sprite="window" data-size="14"></span>
+            <span>WINDOW</span>
+          </button>
+
+          <button id="ach-btn" onclick="openAchievementsModal()" class="px-btn px-btn-gold px-2-5 py-1-5 text-11">
+            <span data-sprite="trophy" data-size="14"></span>
+            <span id="ach-count-label">0/6</span>
+          </button>
+
+          <button id="fx-btn" onclick="toggleFx()" class="px-btn px-btn-slate px-2-5 py-1-5 text-11" title="Toggle scanlines, frost/heat FX, and animations">
+            FX:ON
+          </button>
+
+          <button id="mute-btn" onmouseenter="shyMuteDodge()" onclick="toggleMute()" class="px-btn px-btn-slate px-3 py-1-5 text-11">
+            SFX:ON
+          </button>
+
+          <button onclick="resetEverything()" class="px-btn px-btn-red px-3 py-1-5 text-11">
+            ↺ RESET
+          </button>
+        </div>
+      </header>
+
+      <!-- LIVE AC HARDWARE VISUALIZER + OZONE BESTIE -->
+      <div class="grid-hub-top">
+
+        <!-- Pixel AC Hardware Panel -->
+        <div class="px-panel p-4">
+          <div class="grid-ac-inner">
+
+            <!-- Crisp Pixel-Art Wall AC Unit -->
+            <div class="px-well p-4 flex flex-col items-center justify-center">
+              <div class="ac-unit-frame">
+                <div class="flex justify-between items-center text-10 font-black tracking-widest" style="color:#2a3b5c;">
+                  <span>AEROCHILL-16</span>
+                  <span class="flex items-center gap-1">
+                    <span class="inline-block bg-mint anim-blink" style="width:10px;height:10px;border:1px solid #050711;"></span>
+                    <span style="color:#159442;">PWR</span>
+                  </span>
+                </div>
+
+                <div class="ac-lcd-well">
+                  <div id="ac-lcd" class="ac-lcd-text">531.3°R</div>
+                </div>
+
+                <div class="ac-louver-slot">
+                  <div id="ac-louver-bar" class="ac-louver-blade"></div>
+                </div>
+              </div>
+
+              <div id="ac-airflow" class="mt-2 flex items-center justify-center gap-4" style="height:40px;">
+                <span class="anim-breeze" data-sprite="snow" data-size="18"></span>
+                <span class="anim-breeze" style="animation-delay:0.25s" data-sprite="wind" data-size="18"></span>
+                <span class="anim-breeze" style="animation-delay:0.5s" data-sprite="snow" data-size="18"></span>
+              </div>
+
+              <div class="text-11 font-bold text-muted uppercase">
+                ROOM: <span id="ambient-temp" class="text-gold">543.9°R</span>
+              </div>
+            </div>
+
+            <!-- Readouts Grid -->
+            <div class="grid-readouts">
+              <div class="px-well p-2-5">
+                <div class="text-10 text-muted uppercase">TARGET</div>
+                <div id="sum-temp" class="text-sm font-black text-cyan mt-0-5">—</div>
+              </div>
+              <div class="px-well p-2-5">
+                <div class="text-10 text-muted uppercase">MODE</div>
+                <div id="sum-mode" class="text-sm font-black text-cyan-hi mt-0-5">COOL</div>
+              </div>
+              <div class="px-well p-2-5">
+                <div class="text-10 text-muted uppercase">FAN SPD</div>
+                <div id="sum-fan" class="text-sm font-black text-violet mt-0-5">MEDIUM</div>
+              </div>
+              <div class="px-well p-2-5">
+                <div class="text-10 text-muted uppercase">BOOST</div>
+                <div id="sum-boost" class="text-sm font-black text-mint mt-0-5">STANDARD</div>
+              </div>
+              <div class="px-well p-2-5">
+                <div class="text-10 text-muted uppercase">LOUVER</div>
+                <div id="sum-swing" class="text-sm font-black text-cyan mt-0-5">45°</div>
+              </div>
+              <div class="px-well p-2-5">
+                <div class="text-10 text-muted uppercase">TMR/SLP</div>
+                <div id="sum-timer" class="text-xs font-black text-gold mt-0-5">OFF/AWAKE</div>
+              </div>
+
+              <!-- Live Electricity Bill & Polar Bear Approval Meter -->
+              <div class="span-readout-full px-well p-2-5 stack-1-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-11 font-black uppercase">
+                  <span class="flex items-center gap-1 text-mint">
+                    <span data-sprite="bear" data-size="14"></span>
+                    <span>BEAR APPROVAL: <strong id="bear-pct">72%</strong></span>
+                  </span>
+                  <span class="text-gold">EST. BILL: <strong id="est-bill">₹14/HR</strong></span>
+                </div>
+                <div class="px-bar">
+                  <div id="bear-bar" class="px-bar-fill text-mint" style="width: 72%"></div>
+                </div>
+              </div>
+
+              <!-- BOSS APPLY BUTTON -->
+              <button onclick="openGameModal('goal', 'apply')" class="span-readout-full px-btn px-btn-gold py-3 px-3 text-xs flex-wrap">
+                <span data-sprite="ball" data-size="18"></span>
+                <span>APPLY SETTINGS — WIN 3-GOAL BOSS!</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ozone Bestie Companion Card -->
+        <div class="px-panel-mint p-4 flex flex-col justify-between gap-3">
+          <div class="stack-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2-5">
+                <span class="anim-bob shrink-0" data-bestie-avatar="true" data-sprite="ozone" data-size="42"></span>
+                <div>
+                  <h3 class="px-title text-xs text-mint">OZONE BESTIE</h3>
+                  <p id="bestie-mood-tag" class="text-10 text-muted uppercase">MOOD: JUDGY</p>
+                </div>
+              </div>
+              <button onclick="nextBanter()" class="px-btn px-btn-slate px-2 py-1 text-10">
+                ROAST ↻
+              </button>
+            </div>
+            <div class="speech-bubble p-3 text-xs text-mint-hi leading-relaxed uppercase">
+              <span id="bestie-quote"></span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-11 px-well px-3 py-2">
+            <span class="text-muted uppercase">EDITS SAVED: <strong id="edits-count" class="text-cyan">0</strong></span>
+            <span class="font-black text-gold">1 WIN = 1 EDIT</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTROLS SECTION HEADER -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <div>
+          <h2 class="px-title text-sm text-white flex items-center gap-2">
+            <span data-sprite="lock" data-size="18"></span>
+            <span>LOCKED CONTROLS // HARD MODE ARCADE</span>
+          </h2>
+          <p class="text-11 text-muted uppercase mt-0-5">1 WIN = 1 EDIT CREDIT. CLOSING WITHOUT SAVING KEEPS IT. SAVING RE-LOCKS.</p>
+        </div>
+        <button onclick="openGamePicker()" class="px-btn px-btn-cyan px-3 py-2 text-xs">
+          <span data-sprite="trophy" data-size="14"></span>
+          <span>ARCADE SELECT (9)</span>
+        </button>
+      </div>
+
+      <!-- 8 SETTING CARDS -->
+      <div id="settings-grid" class="grid-settings"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MINI-GAME MODAL (ALL 8 GAMES + 3-GOAL BOSS)                           -->
+  <!-- ===================================================================== -->
+  <div id="game-modal" class="hidden px-modal-backdrop">
+    <div class="px-panel max-w-lg w-full my-auto anim-pop overflow-hidden">
+      <div class="bg-well px-border-b-thick px-4 py-3 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="gm-sprite-slot"></span>
+            <h3 id="gm-title" class="px-title text-xs text-white truncate">GAME</h3>
+            <span id="gm-diff" class="px-chip bg-red text-white">HARD</span>
+          </div>
+          <p id="gm-subtitle" class="text-10 text-muted uppercase mt-0-5">UNLOCKS SETTING</p>
+        </div>
+        <button onclick="closeGameModal()" class="px-btn px-btn-red modal-close-btn">✕</button>
+      </div>
+
+      <div class="p-3-5 stack-3">
+        <div class="speech-bubble px-3 py-2 flex items-center gap-2 text-11">
+          <span class="shrink-0" id="gm-bestie-avatar"></span>
+          <span id="gm-quote" class="text-mint uppercase leading-snug"></span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 px-well px-3 py-2 text-11 font-black">
+          <span id="gm-status" class="text-cyan uppercase">READY!</span>
+          <span id="gm-hearts" class="flex items-center gap-1"></span>
+        </div>
+
+        <div id="gm-body" class="flex flex-col items-center justify-center" style="min-height:250px;"></div>
+
+        <div id="gm-roast" class="text-center text-11 font-black text-gold uppercase px-shadow-sm" style="min-height:20px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- POST-WIN ADJUSTMENT MODAL (Credit saved if closed without locking!)   -->
+  <!-- ===================================================================== -->
+  <div id="adjust-modal" class="hidden px-modal-backdrop">
+    <div class="px-panel-mint max-w-md w-full p-5 stack-4 anim-pop">
+      <div class="flex items-start justify-between gap-2 px-border-b pb-2">
+        <div>
+          <span class="px-chip bg-mint text-ink mb-1-5">1 EDIT CREDIT ACTIVE</span>
+          <h3 id="adj-title" class="px-title text-sm text-white">ADJUST</h3>
+        </div>
+        <button onclick="closeAdjustModal()" class="px-btn px-btn-slate modal-close-btn" title="Close without losing your credit">✕</button>
+      </div>
+      <div id="adj-body" class="stack-4"></div>
+      <button onclick="requestSaveConfirm()" class="px-btn px-btn-mint w-full py-3 text-xs">
+        <span data-sprite="lock" data-size="16"></span>
+        <span>SAVE &amp; RE-LOCK SETTING</span>
+      </button>
+      <p class="text-10 text-muted text-center uppercase">CLOSING [✕] WITHOUT SAVING KEEPS YOUR 1 CREDIT.</p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- GUILT-TRIP DOUBLE CONFIRM MODAL (Swaps button order ONCE!)            -->
+  <!-- ===================================================================== -->
+  <div id="confirm-modal" class="hidden px-modal-backdrop">
+    <div class="px-panel max-w-md w-full p-5 stack-4 anim-pop">
+      <div class="flex items-start justify-between gap-2 px-border-b pb-2">
+        <div>
+          <span class="px-chip bg-red text-white mb-1-5">⚠ FINAL GUILT CHECK</span>
+          <h3 class="px-title text-sm text-gold">REALLY SAVE THIS?</h3>
+        </div>
+        <button onclick="cancelConfirmModal()" class="px-btn px-btn-slate modal-close-btn">✕</button>
+      </div>
+      <div class="speech-bubble p-3 flex items-center gap-3">
+        <span class="shrink-0" data-sprite="bear" data-size="34"></span>
+        <p id="confirm-msg" class="text-xs text-white uppercase leading-snug"></p>
+      </div>
+      <div id="confirm-btn-row" class="grid grid-2 gap-2">
+        <button id="confirm-yes-btn" onmouseenter="swapConfirmOnce()" onclick="confirmSaveNow()" class="px-btn px-btn-red py-2-5 px-2 text-11">
+          YES, DO IT
+        </button>
+        <button id="confirm-no-btn" onclick="cancelConfirmModal()" class="px-btn px-btn-mint py-2-5 px-2 text-11">
+          NO, MERCY
+        </button>
+      </div>
+      <p class="text-10 text-muted text-center uppercase">CANCELING KEEPS YOUR 1 EDIT CREDIT.</p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FAKE 99% FIRMWARE UPDATE MODAL (Brief 2.6s comedic interruption!)     -->
+  <!-- ===================================================================== -->
+  <div id="fw-modal" class="hidden px-modal-backdrop">
+    <div class="px-panel max-w-md w-full p-5 stack-3 anim-pop">
+      <div class="flex items-center gap-2 px-border-b pb-2">
+        <span data-sprite="wrench" data-size="20"></span>
+        <h3 class="px-title text-sm text-gold">FIRMWARE UPDATE v10.0.1</h3>
+      </div>
+      <p id="fw-msg" class="text-xs text-cyan uppercase">INSTALLING COOLING DRIVERS... 99%</p>
+      <div class="px-bar">
+        <div id="fw-bar" class="px-bar-fill text-gold" style="width: 99%"></div>
+      </div>
+      <button disabled class="px-btn px-btn-slate w-full py-2 text-11">
+        SKIP UPDATE (DISABLED FOREVER)
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FINAL COMPLETION RECEIPT MODAL (Displays ALL 7 Settings!)             -->
+  <!-- ===================================================================== -->
+  <div id="victory-modal" class="hidden px-modal-backdrop">
+    <div class="px-panel-gold max-w-lg w-full p-5 stack-4 anim-pop">
+      <div class="flex items-start justify-between gap-2 px-border-b pb-2">
+        <div>
+          <span class="px-chip bg-gold text-ink mb-1-5">★ BOSS DEFEATED ★</span>
+          <h3 class="px-title text-base text-gold">FINAL AC CONFIGURATION</h3>
+        </div>
+        <button onclick="closeVictoryModal()" class="px-btn px-btn-slate modal-close-btn">✕</button>
+      </div>
+
+      <div id="victory-blt-status" class="hidden px-well p-4 text-center stack-2">
+        <div class="text-xs font-black text-gold uppercase" id="victory-blt-text">SENDING VIA BLUETOOTH...</div>
+        <div class="px-bar"><div id="victory-blt-bar" class="px-bar-fill text-cyan" style="width: 35%"></div></div>
+      </div>
+
+      <div id="victory-content" class="stack-4">
+        <div class="speech-bubble p-3 flex items-center gap-3">
+          <span class="anim-bob shrink-0" id="victory-bestie-avatar"></span>
+          <p id="victory-quote" class="text-xs text-mint-hi uppercase leading-snug"></p>
+        </div>
+
+        <div id="victory-receipt" class="grid-receipt"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 px-well px-3 py-2 text-11">
+          <span id="victory-stats" class="text-cyan font-black uppercase"></span>
+          <span id="victory-ach" class="text-gold font-black uppercase"></span>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button onclick="closeVictoryModal()" class="px-btn px-btn-mint flex-1 py-2-5 text-xs" style="flex:1;">
+            BACK TO HUB
+          </button>
+          <button onclick="closeVictoryModal(); resetEverything();" class="px-btn px-btn-red py-2-5 px-4 text-xs">
+            ↺ NEW RUN
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ACHIEVEMENTS MODAL (Hidden Pixel Trophies + Memory Wipe)              -->
+  <!-- ===================================================================== -->
+  <div id="ach-modal" class="hidden px-modal-backdrop">
+    <div class="px-panel max-w-md w-full p-4 stack-3 anim-pop">
+      <div class="flex items-center justify-between px-border-b pb-2">
+        <h3 class="px-title text-sm text-gold flex items-center gap-2">
+          <span data-sprite="trophy" data-size="18"></span>
+          <span>HIDDEN ACHIEVEMENTS</span>
+        </h3>
+        <button onclick="document.getElementById('ach-modal').classList.add('hidden')" class="px-btn px-btn-red modal-close-btn">✕</button>
+      </div>
+      <div id="ach-list" class="stack-2"></div>
+      <div class="flex items-center justify-between gap-2 pt-1">
+        <span class="text-11 text-muted uppercase">MEMORY SAVED LOCALLY</span>
+        <button onclick="wipeMemory()" class="px-btn px-btn-red px-2-5 py-1-5 text-11">
+          WIPE BESTIE BRAIN
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SECRET ECO ENDING MODAL ("OPEN A WINDOW")                             -->
+  <!-- ===================================================================== -->
+  <div id="eco-modal" class="hidden px-modal-backdrop">
+    <div class="px-panel-mint max-w-md w-full p-5 stack-4 anim-pop">
+      <div class="flex items-start justify-between gap-2 px-border-b pb-2">
+        <div>
+          <span class="px-chip bg-mint text-ink mb-1-5">★ SECRET ECO ENDING ★</span>
+          <h3 class="px-title text-base text-mint">YOU OPENED A WINDOW!</h3>
+        </div>
+        <button onclick="closeEcoModal()" class="px-btn px-btn-slate modal-close-btn">✕</button>
+      </div>
+
+      <div class="speech-bubble p-3 flex items-center gap-3">
+        <span class="anim-bob shrink-0" id="eco-bestie-avatar"></span>
+        <p class="text-xs text-mint-hi uppercase leading-snug">
+          "FRESH AIR?! FREE BREEZE?! I'M ACTUALLY CRYING TEARS OF JOY. NO MINI-GAMES NEEDED."
+        </p>
+      </div>
+
+      <div class="grid-receipt">
+        <div class="px-well p-2 flex items-center justify-between text-11">
+          <span class="text-muted font-bold">ROOM BREEZE</span>
+          <span id="eco-temp" class="font-black text-mint">24.0°C</span>
+        </div>
+        <div class="px-well p-2 flex items-center justify-between text-11">
+          <span class="text-muted font-bold">EST. BILL</span>
+          <span class="font-black text-gold">₹0/HR</span>
+        </div>
+        <div class="px-well p-2 flex items-center justify-between text-11">
+          <span class="text-muted font-bold">BEAR APPROVAL</span>
+          <span class="font-black text-mint">100%</span>
+        </div>
+        <div class="px-well p-2 flex items-center justify-between text-11">
+          <span class="text-muted font-bold">OZONE STATUS</span>
+          <span class="font-black text-cyan">THRIVING</span>
+        </div>
+      </div>
+
+      <button onclick="closeEcoModal()" class="px-btn px-btn-mint w-full py-2-5 text-xs">
+        ENJOY THE BREEZE
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ARCADE SELECT MODAL                                                   -->
+  <!-- ===================================================================== -->
+  <div id="picker-modal" class="hidden px-modal-backdrop">
+    <div class="px-panel max-w-xl w-full p-4 stack-3 anim-pop">
+      <div class="flex items-center justify-between px-border-b pb-2">
+        <h3 class="px-title text-sm text-gold flex items-center gap-2">
+          <span data-sprite="trophy" data-size="18"></span>
+          <span>HARDCORE ARCADE (9 GAMES)</span>
+        </h3>
+        <button onclick="document.getElementById('picker-modal').classList.add('hidden')" class="px-btn px-btn-red modal-close-btn">✕</button>
+      </div>
+      <div id="picker-list" class="grid-picker picker-scroll"></div>
+    </div>
+  </div>
+
+  <!-- PIXEL TOAST -->
+  <div id="toast" class="hidden px-panel px-toast">
+    <div id="toast-title" class="px-title text-xs text-cyan"></div>
+    <p id="toast-msg" class="text-11 text-white uppercase mt-1 leading-snug"></p>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CRISP 16-BIT PIXEL ART SPRITE ENGINE (Zero External CDN Dependencies)
+    // =========================================================================
+    const PIXEL_PAL = {
+      '.': null,
+      'K': '#050711',
+      'W': '#f2f7ff',
+      'C': '#48e5ff',
+      'c': '#128ea8',
+      'M': '#4dff88',
+      'm': '#159442',
+      'G': '#ffd147',
+      'g': '#b57f0b',
+      'R': '#ff4769',
+      'r': '#9c1632',
+      'B': '#2f6bff',
+      'O': '#ff8c2e',
+      'S': '#7f93ba',
+      's': '#445270',
+      'P': '#b77dff',
+      'Y': '#fff0a8',
+      'N': '#262b3b',
+      '2': '#128ea8',
+      '4': '#b57f0b'
+    };
+
+    const SPRITE_MAP = {
+      // 6 Distinct Ozone Bestie Pixel Expressions!
+      ozone: [
+        '....KKKK....',
+        '..KKBBBBKK..',
+        '.KBBMMMBBBK.',
+        '.KBMMBMMBBK.',
+        'KBKKKKKKKKBK',
+        'KBKCKCKKCKBK',
+        'KBKCKKKKCKBK',
+        'KBMMBWWMMMBK',
+        '.KMMBBBBMMK.',
+        '.KBBMMMBBBK.',
+        '..KKBBBBKK..',
+        '....KKKK....'
+      ],
+      ozoneHappy: [
+        '....KKKK....',
+        '..KKBBBBKK..',
+        '.KBBMMMBBBK.',
+        '.KMKMBBMKMK.',
+        'KKBMMBBMMBKK',
+        'KBMBBBBBBMKK',
+        'KBMKWWWWKMBK',
+        'KBMMKMMKMMBK',
+        '.KMMBKKBMMK.',
+        '.KBBMMMBBBK.',
+        '..KKBBBBKK..',
+        '....KKKK....'
+      ],
+      ozoneAngry: [
+        '....KKKK....',
+        '..KKBBBBKK..',
+        '.KRBMMMBBRK.',
+        '.KKRBBBBBRK.',
+        'KBKRRRRRRKBK',
+        'KBKRKBBKRKBK',
+        'KBMMBBBBMMBK',
+        'KBMBKKKKBMBK',
+        '.KMKBBBBKMK.',
+        '.KBBMMMBBBK.',
+        '..KKBBBBKK..',
+        '....KKKK....'
+      ],
+      ozoneCry: [
+        '....KKKK....',
+        '..KKBBBBKK..',
+        '.KBBMMMBBBK.',
+        '.KBKBKKBKBK.',
+        'KBCKBBBBKCBK',
+        'KBCCBBBBCCBK',
+        'KBCCKKKKCCBK',
+        'KBCCKBBKCCBK',
+        '.KMMBBBBMMK.',
+        '.KCBMMMMBCK.',
+        '..KKBBBBKK..',
+        '....KKKK....'
+      ],
+      ozoneSleep: [
+        '....KKKK.GGG',
+        '..KKBBBBKK.G',
+        '.KBBMMMBBG..',
+        '.KBMMBMMBGGG',
+        'KBKKBBBBKKBK',
+        'KBMMBBBBMMBK',
+        'KBMBBKKBBMBK',
+        'KBMMBBBBMMBK',
+        '.KMMBBBBMMK.',
+        '.KBBMMMBBBK.',
+        '..KKBBBBKK..',
+        '....KKKK....'
+      ],
+      ozoneEvil: [
+        '....KKKK....',
+        '..KKBBBBKK..',
+        '.KBBMMMBBBK.',
+        '.KKKBBBBKKK.',
+        'KBKGYBBYGKMK',
+        'KBKGGMBGGKBK',
+        'KBMMBBBBMMBK',
+        'KBKWWWWWWKBK',
+        '.KKWKWKWKKK.',
+        '.KBBMMMBBBK.',
+        '..KKBBBBKK..',
+        '....KKKK....'
+      ],
+      snow: [
+        '.....CC.....',
+        '.C...CW...C.',
+        '..C..CC..C..',
+        '...C.CW.C...',
+        '....CCCC....',
+        'CWCWCMMWCWCW',
+        '....CCCC....',
+        '...C.CW.C...',
+        '..C..CC..C..',
+        '.C...CW...C.',
+        '.....CC.....',
+        '............'
+      ],
+      thermo: [
+        '....KKKK....',
+        '...KWWWWK...',
+        '...KWrrWK...',
+        '...KWrrWK...',
+        '...KWRRWK...',
+        '...KWRRWK...',
+        '..KKWRRWKK..',
+        '.KWWWRRWWWK.',
+        '.KWRRRRRRWK.',
+        '.KWRRRRRRWK.',
+        '..KKRRRRKK..',
+        '....KKKK....'
+      ],
+      fan: [
+        '....KKKK....',
+        '...KCCCCK...',
+        '...KCWWCK...',
+        'KKK.KCCK.KKK',
+        'KCCK.KK.KCCK',
+        'KCWCKGGKCWCK',
+        'KCCK.KK.KCCK',
+        'KKK.KCCK.KKK',
+        '...KCWWCK...',
+        '...KCCCCK...',
+        '....KKKK....',
+        '............'
+      ],
+      ice: [
+        '..KKKKKKKK..',
+        '.KWWCCCCWCK.',
+        'KWCWWCCCCWCK',
+        'KCCCCCCCCcCK',
+        'KWCCCCCCccCK',
+        'KCCCCWCCccCK',
+        'KCCCCCCcccCK',
+        'KCCWWCccccCK',
+        'KCCCCccccCK.',
+        '.KccccccccK.',
+        '..KKKKKKKK..',
+        '............'
+      ],
+      sun: [
+        '.....GG.....',
+        '.G...GG...G.',
+        '..G.KKKK.G..',
+        '...KYYYYK...',
+        '..KYYGGYYK..',
+        'GGKYGGGGYKGG',
+        '..KYGGGGYK..',
+        '..KYYGGYYK..',
+        '...KYYYYK...',
+        '..G.KKKK.G..',
+        '.G...GG...G.',
+        '.....GG.....'
+      ],
+      wind: [
+        '......KKK...',
+        '.....KWWCK..',
+        'KKKKKKKKCK..',
+        'KCCCCCCWWK..',
+        'KKKKKKKKKK..',
+        '............',
+        'KKKKKKKKKKK.',
+        'KWWWWCCCCCWK',
+        'KKKKKKKKKCK.',
+        '........KCK.',
+        '.......KKK..',
+        '............'
+      ],
+      bolt: [
+        '.....KKKK...',
+        '....KGGGK...',
+        '...KGGYGK...',
+        '..KGGYGK....',
+        '.KGGYYGKKKK.',
+        '.KGGGGGGGGK.',
+        '..KKKKGGGK..',
+        '.....KGGK...',
+        '....KGGK....',
+        '...KGGK.....',
+        '...KKK......',
+        '............'
+      ],
+      lock: [
+        '...KKKKKK...',
+        '..KSWWWWWK..',
+        '..KS....WK..',
+        '..KS....WK..',
+        '.KKKKKKKKKK.',
+        'KGGGGGGGGGGK',
+        'KGYYGKKGYYGK',
+        'KGGGGKKGGGGK',
+        'KGGGgKKgGGGK',
+        'KggggggggggK',
+        '.KKKKKKKKKK.',
+        '............'
+      ],
+      heart: [
+        '.KKK....KKK.',
+        'KRRRK..KRRRK',
+        'KRWWRKKRRRRK',
+        'KRWRRRRRRRRK',
+        'KRRRRRRRRRRK',
+        '.KRRRRRRRRK.',
+        '..KRRRRRRK..',
+        '...KRRRRK...',
+        '....KRRK....',
+        '.....KK.....',
+        '............',
+        '............'
+      ],
+      heartEmpty: [
+        '.KKK....KKK.',
+        'KsssK..KsssK',
+        'Ks..sKKs..sK',
+        'Ks........sK',
+        'Ks........sK',
+        '.Ks......sK.',
+        '..Ks....sK..',
+        '...Ks..sK...',
+        '....KssK....',
+        '.....KK.....',
+        '............',
+        '............'
+      ],
+      skull: [
+        '..KKKKKKKK..',
+        '.KWWWWWWWWK.',
+        'KWWWWWWWWWWK',
+        'KWKKKWWKKKWK',
+        'KWKKKWWKKKWK',
+        'KWWWWKKWWWWK',
+        '.KWWWWWWWWK.',
+        '..KWKWKWKWK.',
+        '..KKKKKKKKK.',
+        '............',
+        '............',
+        '............'
+      ],
+      trophy: [
+        '.KKKKKKKKKK.',
+        'KKGGGGGGGGKK',
+        'K.KGYGGGYK.K',
+        'KKKGGGGGGKKK',
+        '..KGGGGGGK..',
+        '...KggggK...',
+        '....KggK....',
+        '....KGGK....',
+        '...KggggK...',
+        '..KKKKKKKK..',
+        '............',
+        '............'
+      ],
+      wrench: [
+        '.....KKKKK..',
+        '....KWWW..K.',
+        '....KWS...K.',
+        '....KSSKKKK.',
+        '...KSSKK....',
+        '..KSSK......',
+        '.KSSK.......',
+        'KWSK........',
+        'KSSK........',
+        '.KK.........',
+        '............',
+        '............'
+      ],
+      ball: [
+        '...KKKKKK...',
+        '..KWWWWWWK..',
+        '.KWWKKWWWWK.',
+        'KWWCKKWWCCWK',
+        'KWWCCWWKCCWK',
+        'KWWWKKWKKWWK',
+        'KWCWWKKWWCWK',
+        'KWWCWWWWCWWK',
+        '.KWWCCCCWWK.',
+        '..KWWWWWWK..',
+        '...KKKKKK...',
+        '............'
+      ],
+      bear: [
+        '.KK......KK.',
+        'KWWK.KK.KWWK',
+        '.KKWWWWWWKK.',
+        'KWWWWWWWWWWK',
+        'KWKWWKKWWKWK',
+        'KWCWWKKWWCWK',
+        'KWCWWWWWWCWK',
+        'KWWWKWWKWWWK',
+        '.KWWWWWWWWK.',
+        '..KKKKKKKK..',
+        '............',
+        '............'
+      ],
+      target: [
+        '...KKKKKK...',
+        '..KRRRRRRK..',
+        '.KRWWWWWWRK.',
+        'KRWWRRRRWWKR',
+        'KRWRWWWWWRKR',
+        'KRWRWCCWWRKR',
+        'KRWRWWWWWRKR',
+        'KRWWRRRRWWKR',
+        '.KRWWWWWWRK.',
+        '..KRRRRRRK..',
+        '...KKKKKK...',
+        '............'
+      ],
+      cards: [
+        '.KKKKKKK....',
+        'KPPPPPPPK...',
+        'KPWWPWPPKKKK',
+        'KPPWPPPKCCCC',
+        'KPPPPPPKCKCK',
+        'KPWWPWPKCCCC',
+        'KPPPPPPKCKCK',
+        '.KKKKKKKCCCC',
+        '.......KCCCC',
+        '........KKKK',
+        '............',
+        '............'
+      ],
+      puzzle: [
+        '.KKKKKKKKKK.',
+        'KCCCCKGGGGGK',
+        'KCWWCKGYYGGK',
+        'KCCCCKGGGGGK',
+        'KKKKKKKKKKKK',
+        'KMMMMKRRRRRK',
+        'KM..MKRRRRRK',
+        'KMMMMKRRRRRK',
+        'KKKKKKKKKKKK',
+        '............',
+        '............',
+        '............'
+      ],
+      numgrid: [
+        '.KKKKKKKKKK.',
+        'K2222K4444K.',
+        'KCCCCKGGGGK.',
+        'KCWWCKGYGGK.',
+        'KCCCCKGGGGK.',
+        'KKKKKKKKKKK.',
+        'KRRRRKPPPPK.',
+        'KRWWRKPWWPK.',
+        'KRRRRKPPPPK.',
+        '.KKKKKKKKKK.',
+        '............',
+        '............'
+      ],
+      window: [
+        'KKKKKKKKKKKK',
+        'KWWWWKKWWWWK',
+        'KWCWWKKWWCWK',
+        'KWCCCKKCCWWK',
+        'KCCWWKKWWCCK',
+        'KKKKKKKKKKKK',
+        'KCCCCKKCCCCK',
+        'KWCWWKKCCWWK',
+        'KCCWWKKWWCCK',
+        'KMMMMKKMMMMK',
+        'KKKKKKKKKKKK',
+        '............'
+      ]
+    };
+
+    function spriteSvg(name, size = 20, extraClass = '') {
+      const grid = SPRITE_MAP[name] || SPRITE_MAP.snow;
+      const h = grid.length, w = grid[0].length;
+      let rects = '';
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const col = PIXEL_PAL[grid[y][x]];
+          if (col) rects += `<rect x="${x}" y="${y}" width="1" height="1" fill="${col}"/>`;
+        }
+      }
+      return `<svg class="px-sprite ${extraClass}" width="${size}" height="${size}" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges">${rects}</svg>`;
+    }
+
+    function hydrateSprites(root = document) {
+      root.querySelectorAll('[data-sprite]').forEach(el => {
+        const size = parseInt(el.dataset.size || '20', 10);
+        el.innerHTML = spriteSvg(el.dataset.sprite, size);
+      });
+    }
+
+    const BITMAP_FONT = {
+      A: ['01110','10001','11111','10001','10001'],
+      E: ['11111','10000','11110','10000','11111'],
+      R: ['11110','10001','11110','10100','10010'],
+      O: ['01110','10001','10001','10001','01110'],
+      C: ['01111','10000','10000','10000','01111'],
+      H: ['10001','10001','11111','10001','10001'],
+      I: ['11111','00100','00100','00100','11111'],
+      L: ['10000','10000','10000','10000','11111'],
+      '-': ['00000','00000','11111','00000','00000'],
+      '1': ['00100','01100','00100','00100','01110'],
+      '6': ['01111','10000','11110','10001','01110'],
+      ' ': ['000','000','000','000','000']
+    };
+
+    function renderBitmapWordmark(text) {
+      let cx = 0, sh = '', fg = '';
+      for (const ch of text) {
+        const g = BITMAP_FONT[ch] || BITMAP_FONT[' '];
+        for (let y = 0; y < g.length; y++) {
+          for (let x = 0; x < g[y].length; x++) {
+            if (g[y][x] === '1') {
+              const fill = y < 2 ? '#f2f7ff' : y < 4 ? '#48e5ff' : '#4dff88';
+              sh += `<rect x="${cx + x + 0.7}" y="${y + 0.7}" width="1" height="1" fill="#050711"/>`;
+              fg += `<rect x="${cx + x}" y="${y}" width="1" height="1" fill="${fill}"/>`;
+            }
+          }
+        }
+        cx += g[0].length + 1;
+      }
+      return `<svg viewBox="0 0 ${cx} 6" class="px-wordmark-svg" shape-rendering="crispEdges">${sh}${fg}</svg>`;
+    }
+
+    function renderPixelStars() {
+      const layer = document.getElementById('star-layer');
+      const cols = ['#48e5ff', '#4dff88', '#ffd147', '#f2f7ff'];
+      for (let i = 0; i < 24; i++) {
+        const s = document.createElement('div');
+        s.className = 'px-star';
+        s.style.left = `${(i * 41 + 7) % 98}%`;
+        s.style.top = `${(i * 29 + 11) % 96}%`;
+        s.style.backgroundColor = cols[i % cols.length];
+        s.style.animationDelay = `${(i * 0.37) % 2.4}s`;
+        layer.appendChild(s);
+      }
+    }
+
+    function renderHeartsHtml(cur, max) {
+      let h = '';
+      for (let i = 0; i < max; i++) h += spriteSvg(i < cur ? 'heart' : 'heartEmpty', 16);
+      return h;
+    }
+
+    // =========================================================================
+    // OZONE BESTIE PERSONALITY ENGINE (Categorized A–I + Moods + History)
+    // =========================================================================
+    const DIALOGUE = {
+      welcome: [
+        '"WELCOME, HUMAN. YOUR COMFORT IS MY LEAST FAVOURITE RESPONSIBILITY."',
+        '"CONGRATULATIONS! YOU\'VE PURCHASED AN AC. UNFORTUNATELY, YOU\'VE ALSO PURCHASED ME."',
+        '"PLEASE SELECT A TEMPERATURE SCALE. NORMAL UNITS ARE FOR PEOPLE WITH FUNCTIONING SOCIAL LIVES."',
+        '"I WAS HAVING A PEACEFUL DAY BEFORE YOU ARRIVED."',
+        '"TODAY\'S FORECAST: 100% CHANCE OF QUESTIONABLE DECISIONS."'
+      ],
+      powerAttempt: [
+        '"WHOA! WHO GAVE YOU PERMISSION?"',
+        '"YOU THINK ELECTRICITY GROWS ON TREES? ACTUALLY, NEVER MIND."',
+        '"POWERING ON? FIRST, PROVE YOU HAVE A BRAIN."',
+        '"I HAVEN\'T EVEN HAD MY MORNING FIRMWARE UPDATE."',
+        '"ONE DOES NOT SIMPLY WALK INTO A COLD ROOM."',
+        '"ACCESS DENIED. REASON: I FELT LIKE IT."'
+      ],
+      quizCorrect: [
+        '"UGH. YOU\'RE ACTUALLY EDUCATED. DISAPPOINTING."',
+        '"CORRECT! I WAS HOPING YOU\'D EMBARRASS YOURSELF."',
+        '"WELL DONE. YOUR NEURONS ARE OFFICIALLY EMPLOYED."'
+      ],
+      quizWrong: [
+        '"THAT ANSWER PHYSICALLY HURT MY PROCESSOR."',
+        '"MY COOLING COILS ARE NOW OVERHEATING FROM DISAPPOINTMENT."',
+        '"ARE YOU GUESSING, OR IS THIS YOUR ACTUAL KNOWLEDGE?"',
+        '"EVEN MY ERROR LOGS MAKE MORE SENSE."'
+      ],
+      gameStart: [
+        '"WELCOME TO THE TORTURE CHAMBER."',
+        '"I\'VE PERSONALLY DESIGNED THIS NIGHTMARE. YOU\'RE WELCOME."',
+        '"YOUR OPPONENT TODAY IS A MACHINE. SPOILER: IT\'S SMARTER."',
+        '"DON\'T PANIC. ACTUALLY, PANIC. IT\'S ENTERTAINING."',
+        '"INSERT SKILL. NOT EXCUSES."'
+      ],
+      gameLose: [
+        '"I\'VE SEEN FROZEN POTATOES PERFORM BETTER."',
+        '"THAT WAS IMPRESSIVELY UNFORTUNATE."',
+        '"DID YOU JUST LOSE TO A BUNCH OF PIXELS?"',
+        '"I WOULD OFFER HELP, BUT WATCHING YOU STRUGGLE IS MORE ENTERTAINING."',
+        '"YOUR GAMING CAREER HAS BEEN TEMPORARILY DISCONTINUED."',
+        '"THE PENGUINS ARE FILING A FORMAL COMPLAINT."'
+      ],
+      gameWin: [
+        '"NO WAY. YOU ACTUALLY DID IT."',
+        '"FINE. YOU MAY TOUCH MY PRECIOUS SETTINGS."',
+        '"A RARE MOMENT OF COMPETENCE. SCREENSHOT THIS."',
+        '"I\'M REPORTING THIS ANOMALY TO MY DEVELOPERS."',
+        '"YOU WON. I LOST. MY THERAPIST WILL HEAR ABOUT THIS."',
+        '"ACHIEVEMENT UNLOCKED: SLIGHTLY LESS USELESS HUMAN."'
+      ],
+      repeatedEdit: [
+        '"AGAIN? WE JUST AGREED ON A TEMPERATURE!"',
+        '"ARE YOU CONFIGURING AN AC OR NEGOTIATING WORLD PEACE?"',
+        '"YOUR INDECISIVENESS IS CONSUMING MORE ENERGY THAN THE COMPRESSOR."',
+        '"I\'VE CHANGED MY MIND. YOU\'RE NO LONGER MY FAVOURITE HUMAN."',
+        '"AT THIS POINT, JUST SIT INSIDE A REFRIGERATOR."',
+        '"CHANGE NUMBER {N}? I\'M CALLING TECHNICAL SUPPORT."',
+        '"YOU KNOW THERE\'S NO REFUND ON MY PATIENCE, RIGHT?"'
+      ],
+      completion: [
+        '"I CAN\'T BELIEVE YOU ACTUALLY CONFIGURED ME."',
+        '"YOUR ROOM IS COLD. MY HEART IS COLDER."',
+        '"CONGRATULATIONS! YOU\'VE DEFEATED AN AIR CONDITIONER. PUT THAT ON YOUR RESUME."',
+        '"SYSTEM CONFIGURED. HUMAN INTELLIGENCE: STILL UNDER REVIEW."',
+        '"ENJOY YOUR COMFORT. I\'LL BE HERE, SILENTLY JUDGING YOU."'
+      ]
+    };
+
+    const HISTORY_ROASTS = {
+      catch:  '"OH, IT\'S YOU AGAIN. THE PERSON WHO COULDN\'T CATCH AN ICE CUBE. WELCOME BACK."',
+      pipes:  '"AH, THE LEGENDARY DUCT DESTROYER RETURNS. SHOULD I CALL A PLUMBER?"',
+      whack:  '"BACK TO MISS MORE THERMOMETERS? MY FAVORITE COMEDY."',
+      slide:  '"OH, THE TILE-SLIDING STRUGGLER. LET\'S WATCH ROUND {N}."',
+      simon:  '"FORGOT THE BREEZE AGAIN? SHOCKING. LITERALLY."',
+      reflex: '"STILL CLICKING FAKE BLUE? CLASSIC YOU."',
+      merge:  '"128° LIVES RENT-FREE IN YOUR HEAD NOW, DOESN\'T IT?"',
+      memory: '"BACK TO FORGET WHERE THE FAN IS? WELCOME BACK."',
+      goal:   '"THE PENALTY-KICK DISASTER RETURNS. THE GOALIE MISSED YOU."'
+    };
+
+    const MOOD_SPRITES = {
+      judgy: { sprite: 'ozone', label: 'JUDGY' },
+      happy: { sprite: 'ozoneHappy', label: 'SUSPICIOUSLY HAPPY' },
+      angry: { sprite: 'ozoneAngry', label: 'FURIOUS' },
+      cry:   { sprite: 'ozoneCry', label: 'SOBBING' },
+      sleep: { sprite: 'ozoneSleep', label: 'SLEEPING (ZZZ)' },
+      evil:  { sprite: 'ozoneEvil', label: 'EVIL GRIN' }
+    };
+
+    function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+    function setBestieMood(mood, quote = null) {
+      const m = MOOD_SPRITES[mood] || MOOD_SPRITES.judgy;
+      state.bestieMood = mood;
+      document.querySelectorAll('[data-bestie-avatar]').forEach(el => {
+        const sz = parseInt(el.dataset.size || '36', 10);
+        el.dataset.sprite = m.sprite;
+        el.innerHTML = spriteSvg(m.sprite, sz);
+      });
+      const tag = document.getElementById('bestie-mood-tag');
+      if (tag) tag.textContent = `MOOD: ${m.label}`;
+      if (quote !== null) {
+        const qEl = document.getElementById('bestie-quote');
+        if (qEl) qEl.textContent = quote;
+      }
+    }
+
+    // Idle sleep timer (switches Ozone Bestie to sleeping expression after 22s!)
+    let idleTimer = null;
+    function bumpActivity() {
+      if (state.bestieMood === 'sleep') {
+        setBestieMood('judgy', '"HUH?! I WAS NAPPING. MAKE THIS QUICK."');
+      }
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(() => {
+        if (document.getElementById('game-modal').classList.contains('hidden')) {
+          setBestieMood('sleep', '"ZZZ... FINALLY, PEACE AND QUIET..."');
+        }
+      }, 22000);
+    }
+    ['pointerdown', 'keydown'].forEach(ev => window.addEventListener(ev, bumpActivity, { passive: true }));
+
+    // =========================================================================
+    // HIDDEN ACHIEVEMENTS + PERSISTENT MEMORY (localStorage)
+    // =========================================================================
+    const MEM_KEY = 'aerocool_bestie_mem_v1';
+    const ACHIEVEMENTS = [
+      { id: 'iceAge',     title: 'ICE AGE',      desc: 'Select the coldest possible temperature (16.0°C).' },
+      { id: 'indecisive', title: 'INDECISIVE',   desc: 'Save 5 setting changes.' },
+      { id: 'genius',     title: 'GENIUS?',      desc: 'Win 3 games consecutively.' },
+      { id: 'mercy',      title: 'MERCY PLEASE', desc: 'Lose 5 games total.' },
+      { id: 'thermalGod', title: 'THERMAL GOD',  desc: 'Win all 8 main mini-games at least once.' },
+      { id: 'touchGrass', title: 'TOUCH GRASS',  desc: 'Found the secret Open a Window eco ending.' }
+    ];
+
+    function getSafeStorage() {
+      try {
+        if (typeof window !== 'undefined' && window.localStorage) {
+          const probe = '__aerocool_probe__';
+          window.localStorage.setItem(probe, '1');
+          window.localStorage.removeItem(probe);
+          return window.localStorage;
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    function saveMemory() {
+      try {
+        const s = getSafeStorage();
+        if (!s) return;
+        s.setItem(MEM_KEY, JSON.stringify({
+          achievements: state.achievements,
+          gameLosses: state.gameLosses,
+          gamesWon: state.gamesWon,
+          gamesLost: state.gamesLost,
+          gamesWonSet: state.gamesWonSet,
+          totalChanges: state.totalChanges
+        }));
+      } catch (_) {}
+    }
+
+    function loadMemory() {
+      try {
+        const s = getSafeStorage();
+        if (!s) return;
+        const raw = s.getItem(MEM_KEY);
+        if (!raw) return;
+        const m = JSON.parse(raw);
+        if (m && typeof m === 'object') {
+          state.achievements = m.achievements || {};
+          state.gameLosses = m.gameLosses || {};
+          state.gamesWon = Number(m.gamesWon) || 0;
+          state.gamesLost = Number(m.gamesLost) || 0;
+          state.gamesWonSet = m.gamesWonSet || {};
+          state.totalChanges = Number(m.totalChanges) || 0;
+        }
+      } catch (_) {}
+    }
+
+    function wipeMemory() {
+      try {
+        const s = getSafeStorage();
+        if (s) s.removeItem(MEM_KEY);
+      } catch (_) {}
+      state.achievements = {};
+      state.gameLosses = {};
+      state.gamesWon = 0;
+      state.gamesLost = 0;
+      state.gamesWonSet = {};
+      state.totalChanges = 0;
+      state.streak = 0;
+      document.getElementById('ach-modal').classList.add('hidden');
+      if (state.unit) updateMainUI();
+      showToast('BRAIN WIPED!', 'OZONE BESTIE FORGOT ALL YOUR PAST FAILURES.');
+    }
+
+    function unlockAchievement(id) {
+      if (state.achievements[id]) return;
+      state.achievements[id] = true;
+      saveMemory();
+      const ach = ACHIEVEMENTS.find(a => a.id === id);
+      const count = Object.keys(state.achievements).length;
+      document.getElementById('ach-count-label').textContent = `${count}/${ACHIEVEMENTS.length}`;
+      sfxWin();
+      launchConfetti();
+      showToast(`★ ACHIEVEMENT: ${ach.title}`, ach.desc);
+    }
+
+    function openAchievementsModal() {
+      const list = document.getElementById('ach-list');
+      list.innerHTML = '';
+      ACHIEVEMENTS.forEach(a => {
+        const done = !!state.achievements[a.id];
+        const row = document.createElement('div');
+        row.className = `${done ? 'px-panel-mint' : 'px-well'} p-3 flex items-center gap-3`;
+        row.innerHTML = `
+          ${spriteSvg(done ? 'trophy' : 'lock', 24)}
+          <div>
+            <div class="text-xs font-black ${done ? 'text-gold' : 'text-dim'}">${done ? a.title : '??? [HIDDEN]'}</div>
+            <div class="text-11 ${done ? 'text-white' : 'text-dim'} uppercase mt-0-5">${done ? a.desc : 'KEEP PLAYING TO DISCOVER...'}</div>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+      document.getElementById('ach-modal').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // THERMODYNAMIC SCALES (Real exact formulas!)
+    // =========================================================================
+    const UNITS = {
+      rankine: {
+        id: 'rankine', name: 'Rankine', symbol: '°R', era: '1859 // SCOTLAND',
+        desc: 'ABSOLUTE FAHRENHEIT. ZERO MERCY.',
+        fromC: c => (c + 273.15) * 9 / 5,
+        quip: '"RANKINE! NOTHING SAYS COZY BEDROOM LIKE ROCKET ENGINE MATH."'
+      },
+      reaumur: {
+        id: 'reaumur', name: 'Réaumur', symbol: '°Ré', era: '1730 // FRANCE',
+        desc: 'WATER BOILS AT 80°Ré. TRES DRAMA.',
+        fromC: c => c * 4 / 5,
+        quip: '"RÉAUMUR! FAVORED BY 18TH-CENTURY CHEESEMAKERS & CRUEL ACs."'
+      },
+      romer: {
+        id: 'romer', name: 'Rømer', symbol: '°Rø', era: '1701 // DENMARK',
+        desc: 'FREEZES AT 7.5°Rø. OBVIOUSLY.',
+        fromC: c => c * 21 / 40 + 7.5,
+        quip: '"RØMER! DESIGNED SO YOU NEVER KNOW IF YOU NEED A COAT."'
+      },
+      newton: {
+        id: 'newton', name: 'Newton', symbol: '°N', era: '1701 // ENGLAND',
+        desc: 'ISAAC DROPPED APPLES & CELSIUS.',
+        fromC: c => c * 33 / 100,
+        quip: '"NEWTON! 7.3°N SOUNDS ARCTIC YET YOU ARE SWEATING. CLASSIC."'
+      },
+      delisle: {
+        id: 'delisle', name: 'Delisle', symbol: '°De', era: '1732 // RUSSIA',
+        desc: 'INVERTED! HIGHER = COLDER ROOM.',
+        fromC: c => (100 - c) * 3 / 2,
+        quip: '"DELISLE! BACKWARDS ON PURPOSE. COLDER = BIGGER NUMBER. GOOD LUCK!"'
+      }
+    };
+
+    function fmtTemp(c, decimals = 1) {
+      return `${UNITS[state.unit].fromC(c).toFixed(decimals)}${UNITS[state.unit].symbol}`;
+    }
+
+    // =========================================================================
+    // STATE (Strict 1-edit credit map + history + achievements)
+    // =========================================================================
+    const state = {
+      unit: null,
+      dodgeCount: 0,
+      quizIndex: 0,
+      quizHearts: 3,
+      shameCount: 0,
+      muted: false,
+      gamesWon: 0,
+      gamesLost: 0,
+      streak: 0,
+      totalChanges: 0,
+      bestieMood: 'judgy',
+      credits: {},        // settingKey -> 0 or 1 (strictly capped at 1!)
+      gamesWonSet: {},    // gameId -> true (for THERMAL GOD)
+      gameLosses: {},     // gameId -> count (for history dialogue!)
+      achievements: {},   // achId -> true
+      tempC: 22.0,
+      mode: 'COOL',
+      fan: 'MEDIUM',
+      boost: 'STANDARD',
+      swing: 45,
+      timer: 0,
+      sleepMode: 'AWAKE',
+      ambientC: 29.0
+    };
+
+    // Chiptune Audio Synthesizer (Incognito & iOS/Safari autoplay-safe)
+    let audioCtx = null;
+    let muteDodgedOnce = false;
+    function chipTone(freq, dur = 0.09, type = 'square', vol = 0.05) {
+      if (state.muted) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === 'suspended' && typeof audioCtx.resume === 'function') {
+          audioCtx.resume().catch(() => {});
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch (_) {}
+    }
+    function sfxWin() { [523, 659, 784, 1046, 1318].forEach((f, i) => setTimeout(() => chipTone(f, 0.09, 'square', 0.045), i * 65)); }
+    function sfxFail() { chipTone(190, 0.14, 'sawtooth', 0.06); setTimeout(() => chipTone(130, 0.22, 'sawtooth', 0.06), 110); }
+    function sfxSwap() { chipTone(880, 0.05, 'square', 0.04); setTimeout(() => chipTone(440, 0.07, 'square', 0.04), 55); }
+    function shyMuteDodge() {
+      if (state.muted || muteDodgedOnce) return;
+      muteDodgedOnce = true;
+      const btn = document.getElementById('mute-btn');
+      btn.style.transform = 'translate(-12px, -4px)';
+      chipTone(440, 0.05, 'square', 0.04);
+      setBestieMood('evil', '"WHOA! DON\'T LIKE MY 2 AM AC REMOTE BEEPS? TRY AGAIN."');
+      setTimeout(() => { btn.style.transform = ''; }, 550);
+    }
+    function toggleMute() {
+      state.muted = !state.muted;
+      document.getElementById('mute-btn').textContent = state.muted ? 'SFX:OFF' : 'SFX:ON';
+    }
+
+    // =========================================================================
+    // MINI-GAME CATALOG (8 Games + Boss)
+    // =========================================================================
+    const GAMES = {
+      whack: {
+        id: 'whack', title: 'WHACK-A-THERMOMETER', short: 'WHACK', diff: 'HARD',
+        diffCls: 'bg-orange text-ink', sprite: 'thermo',
+        settingKey: 'tempStep', settingLabel: 'TEMP NUDGE',
+        quote: '"6 HITS. 1.25S CYCLE. 3 HEARTS. CLOSE DECOYS. SQUINT HARD!"'
+      },
+      slide: {
+        id: 'slide', title: 'TEMPERATURE PUZZLE', short: 'PUZZLE', diff: 'HARD',
+        diffCls: 'bg-red text-white', sprite: 'puzzle',
+        settingKey: 'tempExact', settingLabel: 'EXACT TEMP',
+        quote: '"GREEN = RIGHT SLOT. 75S & 55 MOVES. NO #HINTS."'
+      },
+      simon: {
+        id: 'simon', title: 'REMEMBER THE BREEZE', short: 'BREEZE', diff: 'HARD',
+        diffCls: 'bg-red text-white', sprite: 'fan',
+        settingKey: 'fan', settingLabel: 'FAN SPEED',
+        quote: '"4 ROUNDS (3→4→5→6). ONE WRONG BREEZE = BACK TO ROUND 1!"'
+      },
+      catch: {
+        id: 'catch', title: 'CATCH THE ICE CUBES', short: 'CATCH', diff: 'MED+',
+        diffCls: 'bg-gold text-ink', sprite: 'ice',
+        settingKey: 'boost', settingLabel: 'CHILL BOOST',
+        quote: '"12 CUBES. WIND GUSTS. 42% COAL. TINY BUCKET. DON\'T MISS!"'
+      },
+      pipes: {
+        id: 'pipes', title: 'FIX THE AIR DUCT', short: 'DUCT', diff: 'BRUTAL',
+        diffCls: 'bg-violet text-ink', sprite: 'wrench',
+        settingKey: 'mode', settingLabel: 'OP MODE',
+        quote: '"4×4 DUCT LABYRINTH. 100S & 52 ROTATIONS. BLESS YOUR WRIST."'
+      },
+      reflex: {
+        id: 'reflex', title: 'REFLEX FREEZE', short: 'REFLEX', diff: 'HARD',
+        diffCls: 'bg-red text-white', sprite: 'target',
+        settingKey: 'swing', settingLabel: 'LOUVER TILT',
+        quote: '"5 BLUE HITS. 700MS WINDOW. FAKE TEALS & CYANS. NO BLINKING!"'
+      },
+      merge: {
+        id: 'merge', title: 'MERGE TEMPERATURES', short: '2048', diff: 'BRUTAL',
+        diffCls: 'bg-violet text-ink', sprite: 'numgrid',
+        settingKey: 'timer', settingLabel: 'SHUTOFF TIMER',
+        quote: '"REACH 128° IN ≤140 MOVES & 180S. NO UNDO BUTTON (HAH)."'
+      },
+      memory: {
+        id: 'memory', title: 'FIND MATCHING FAN', short: 'MATCH', diff: 'HARD',
+        diffCls: 'bg-red text-white', sprite: 'cards',
+        settingKey: 'sleep', settingLabel: 'SLEEP PROFILE',
+        quote: '"12 CARDS. 45S. UNLIMITED MISSES — 2 CARDS SWAP EVERY 12S!"'
+      },
+      goal: {
+        id: 'goal', title: 'ARCTIC PENALTY BOSS', short: 'BOSS', diff: 'BOSS',
+        diffCls: 'bg-gold text-ink', sprite: 'ball',
+        settingKey: 'apply', settingLabel: 'BEAM SETTINGS',
+        quote: '"SCORE 3 GOALS IN 6 SHOTS. WIND + ICE WALL + ANGRY GOALIE!"'
+      }
+    };
+
+    const MAIN_GAME_IDS = ['whack', 'slide', 'simon', 'catch', 'pipes', 'reflex', 'merge', 'memory'];
+
+    function nextBanter() {
+      if (state.gamesLost >= 3 && Math.random() < 0.45) {
+        const worstGame = Object.entries(state.gameLosses).sort((a, b) => b[1] - a[1])[0];
+        if (worstGame && HISTORY_ROASTS[worstGame[0]]) {
+          setBestieMood('angry', HISTORY_ROASTS[worstGame[0]].replace('{N}', worstGame[1] + 1));
+          chipTone(320, 0.06, 'square', 0.03);
+          return;
+        }
+      }
+      const pool = state.totalChanges >= 3 ? DIALOGUE.repeatedEdit : DIALOGUE.welcome.concat(DIALOGUE.powerAttempt);
+      const line = pick(pool).replace('{N}', state.totalChanges || 1);
+      setBestieMood('judgy', line);
+      chipTone(540, 0.05, 'square', 0.03);
+    }
+
+    function showBannedToast(name) {
+      sfxFail();
+      setBestieMood('angry');
+      showToast(`${name} REJECTED!`, `PATCH 4.1 BANNED ${name} FOR "EXCESSIVE CONVENIENCE."`);
+    }
+
+    // =========================================================================
+    // SCREEN 1: WELCOME UNIT PICKER
+    // =========================================================================
+    function renderUnitPicker() {
+      const grid = document.getElementById('unit-grid');
+      grid.innerHTML = '';
+      Object.values(UNITS).forEach(u => {
+        const sel = state.unit === u.id;
+        const btn = document.createElement('button');
+        btn.className = `px-btn ${sel ? 'px-btn-cyan' : 'px-btn-slate'} p-3-5 text-left flex-col items-start gap-1-5 normal-case`;
+        btn.innerHTML = `
+          <div class="w-full flex items-center justify-between gap-2">
+            <span class="text-sm font-black uppercase">${u.name}</span>
+            <span class="px-chip ${sel ? 'bg-well text-cyan' : 'bg-well text-gold'}">${u.symbol}</span>
+          </div>
+          <div class="text-10 ${sel ? 'text-deep-cyan' : 'text-muted'} font-bold">${u.era}</div>
+          <div class="text-11 ${sel ? 'text-ink' : 'text-white'} font-bold leading-snug">${u.desc}</div>
+          <div class="text-11 ${sel ? 'text-deep-cyan' : 'text-mint'} font-black mt-0-5">22°C = ${u.fromC(22).toFixed(1)}${u.symbol}</div>
+        `;
+        btn.onclick = () => {
+          state.unit = u.id;
+          chipTone(580, 0.06, 'square', 0.045);
+          setBestieMood('judgy');
+          document.getElementById('unit-quip-text').innerHTML = `<strong class="text-mint">OZONE BESTIE:</strong> ${u.quip}`;
+          const next = document.getElementById('welcome-next-btn');
+          next.disabled = false;
+          next.className = 'px-btn px-btn-mint w-full py-3-5 text-xs';
+          next.textContent = `[ START WITH ${u.name.toUpperCase()} (${u.symbol}) ▶ ]`;
+          renderUnitPicker();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function goToPowerGate() {
+      if (!state.unit) return;
+      state.dodgeCount = 0;
+      const u = UNITS[state.unit];
+      document.getElementById('power-unit-chip').textContent = `${u.name.toUpperCase()} (${u.symbol})`;
+      resetPowerButtonVisual();
+      showScreen('screen-power');
+    }
+    function backToWelcome() {
+      cancelPowerHold();
+      showScreen('screen-welcome');
+    }
+
+    // =========================================================================
+    // SCREEN 2: 5× SHIFTING POWER BUTTON (SHIELD + DISGUISES + STABILIZER HOLD)
+    // =========================================================================
+    let bootInterval = null;
+    let bootPct = 0;
+    let bootHiccupDone = false;
+    let bootFlickerDone = false;
+    let bootDone = false;
+
+    function renderShieldPips() {
+      const left = Math.max(0, 5 - state.dodgeCount);
+      const pips = document.getElementById('shield-pips');
+      if (pips) {
+        pips.innerHTML = Array.from({ length: 5 }, (_, i) =>
+          `<span class="shield-pip ${i < left ? '' : 'cracked'}"></span>`
+        ).join('');
+      }
+      document.getElementById('dodge-counter').textContent = left > 0 ? `${left}/5` : 'BROKEN!';
+    }
+
+    function cancelPowerHold() {
+      if (bootInterval) {
+        clearInterval(bootInterval);
+        bootInterval = null;
+      }
+    }
+
+    function resetPowerButtonVisual() {
+      cancelPowerHold();
+      bootPct = 0;
+      bootHiccupDone = false;
+      bootFlickerDone = false;
+      bootDone = false;
+      document.getElementById('inverter-dim').classList.add('hidden');
+
+      const btn = document.getElementById('elusive-power-btn');
+      btn.style.left = '50%';
+      btn.style.top = '44%';
+      btn.style.transform = 'translate(-50%, -50%)';
+      btn.className = 'px-btn px-btn-mint px-4 py-3 text-xs absolute z-10 touch-none';
+      document.getElementById('elusive-power-label').textContent = 'POWER ON';
+      document.getElementById('real-pwr-led').className = 'pwr-led anim-blink';
+      document.getElementById('decoy-layer').innerHTML = '';
+      document.getElementById('boot-bar-wrap').classList.add('hidden');
+      document.getElementById('boot-bar-fill').style.width = '0%';
+      document.getElementById('boot-bar-fill').className = 'px-bar-fill text-gold';
+      document.getElementById('boot-pct').textContent = '0%';
+      document.getElementById('boot-label').textContent = 'HOLD GREEN-LED SWITCH TO BOOT!';
+      renderShieldPips();
+      setBestieMood('evil');
+      document.getElementById('dodge-quip').innerHTML = `<strong class="text-mint">BESTIE:</strong> ${pick(DIALOGUE.powerAttempt)}`;
+    }
+
+    function spawnDecoyButton(label, xPx, yPx, cls = 'px-btn-mint', roastMsg = '"HAHA! TYPO BUTTON. LOOK CLOSER!"', hasOffLed = false) {
+      const layer = document.getElementById('decoy-layer');
+      const d = document.createElement('button');
+      d.className = `px-btn ${cls} px-3 py-2 text-xs absolute pointer-events-auto`;
+      d.innerHTML = `${hasOffLed ? '<span class="pwr-led off"></span>' : ''}<span>${label}</span>`;
+      d.style.left = `${xPx}px`;
+      d.style.top = `${yPx}px`;
+      d.style.transform = 'translate(-50%, -50%)';
+      d.onclick = () => {
+        sfxFail();
+        setBestieMood('angry');
+        document.getElementById('dodge-quip').innerHTML = `<strong class="text-red">FAKE!</strong> ${roastMsg}`;
+        d.classList.add('anim-shake');
+        setTimeout(() => d.remove(), 220);
+      };
+      layer.appendChild(d);
+    }
+
+    function applyDisguise(stage) {
+      const arena = document.getElementById('dodge-arena');
+      const btn = document.getElementById('elusive-power-btn');
+      const lbl = document.getElementById('elusive-power-label');
+      const layer = document.getElementById('decoy-layer');
+      const w = Math.max(280, arena.clientWidth);
+      const h = Math.max(300, arena.clientHeight);
+      layer.innerHTML = '';
+
+      const rx = () => 85 + Math.random() * Math.max(40, w - 170);
+      const ry = () => 82 + Math.random() * Math.max(40, h - 220);
+
+      if (stage === 1) {
+        lbl.textContent = 'POWER ON';
+        btn.style.transform = 'translate(-50%, -50%)';
+        document.getElementById('dodge-quip').innerHTML = `<strong class="text-mint">BESTIE:</strong> "CRACKED 1 SHIELD PIP. STILL TOO SLOW!"`;
+      } else if (stage === 2) {
+        lbl.textContent = 'POWER ON';
+        btn.style.transform = 'translate(-50%, -50%) scale(0.9)';
+        spawnDecoyButton('P0WER ON', rx(), ry(), 'px-btn-mint', '"ZERO INSTEAD OF O! GOTCHA."');
+        document.getElementById('dodge-quip').innerHTML = `<strong class="text-mint">BESTIE:</strong> "SHRUNK! WATCH OUT FOR MY TYPO TWIN."`;
+      } else if (stage === 3) {
+        lbl.textContent = 'POWER ON';
+        btn.style.transform = 'translate(-50%, -50%) rotate(180deg)';
+        spawnDecoyButton('P0WER ON', rx(), ry(), 'px-btn-mint', '"NICE TRY, WRONG BUTTON!"');
+        spawnDecoyButton('POWFR ON', rx(), ry(), 'px-btn-mint', '"MY F-KEY IS STICKY. NOT REAL!"');
+        document.getElementById('dodge-quip').innerHTML = `<strong class="text-mint">BESTIE:</strong> "UPSIDE-DOWN MODE! GOOD LUCK!"`;
+      } else if (stage === 4) {
+        lbl.textContent = 'MAYBE ON?';
+        btn.style.transform = 'translate(-50%, -50%) scale(0.95)';
+        spawnDecoyButton('CANCEL', rx(), ry(), 'px-btn-red', '"CANCELING YOUR COMFORT? RUDE."');
+        spawnDecoyButton('UNINSTALL ME', rx(), ry(), 'px-btn-gold', '"I REFUSE TO BE UNINSTALLED."');
+        document.getElementById('dodge-quip').innerHTML = `<strong class="text-mint">BESTIE:</strong> "MAYBE ON? ONE SHIELD PIP LEFT!"`;
+      } else if (stage === 5) {
+        // Shield BROKEN: drop center dizzy with 3-button split (real one has blinking green LED!)
+        btn.style.left = '50%';
+        btn.style.top = '44%';
+        btn.style.transform = 'translate(-50%, -50%) rotate(-3deg)';
+        btn.className = 'px-btn px-btn-mint px-4 py-3 text-xs absolute z-10 touch-none';
+        lbl.textContent = 'HOLD TO BOOT!';
+        document.getElementById('boot-bar-wrap').classList.remove('hidden');
+        setBestieMood('cry');
+        document.getElementById('dodge-quip').innerHTML =
+          `<strong class="text-mint">BESTIE:</strong> "*WHEEZE* SHIELD BROKEN! HOLD THE GREEN-LED ONE!"`;
+
+        // 2 side-by-side lookalike fakes (LED off!) so there are 3 choices
+        const ySplit = Math.round(h * 0.44);
+        const offset = Math.min(185, Math.max(108, w * 0.31));
+        if (w >= 460) {
+          spawnDecoyButton('P0WER ON', w / 2 - offset, ySplit, 'px-btn-mint', '"NO GREEN LED = FAKE!"', true);
+          spawnDecoyButton('POWER 0N', w / 2 + offset, ySplit, 'px-btn-mint', '"CHECK THE LED, HUMAN!"', true);
+        } else {
+          spawnDecoyButton('P0WER ON', w * 0.28, ySplit + 58, 'px-btn-mint', '"NO GREEN LED = FAKE!"', true);
+          spawnDecoyButton('POWER 0N', w * 0.72, ySplit + 58, 'px-btn-mint', '"CHECK THE LED, HUMAN!"', true);
+        }
+      }
+    }
+
+    let lastDodgeTime = 0;
+    function dodgePowerBtn(source) {
+      if (state.dodgeCount >= 5) return;
+      const now = Date.now();
+      if (source === 'click' && now - lastDodgeTime < 200) return;
+      lastDodgeTime = now;
+      state.dodgeCount++;
+
+      const arena = document.getElementById('dodge-arena');
+      const btn = document.getElementById('elusive-power-btn');
+      const w = Math.max(280, arena.clientWidth);
+      const h = Math.max(300, arena.clientHeight);
+      if (state.dodgeCount < 5) {
+        btn.style.left = `${85 + Math.random() * Math.max(40, w - 170)}px`;
+        btn.style.top = `${82 + Math.random() * Math.max(40, h - 220)}px`;
+        // Shield hit spark sound + crack pip!
+        chipTone(340 + state.dodgeCount * 55, 0.06, 'square', 0.05);
+        setTimeout(() => chipTone(190, 0.05, 'sawtooth', 0.04), 40);
+      } else {
+        // Shield break sound!
+        [300, 220, 140].forEach((f, i) => setTimeout(() => chipTone(f, 0.09, 'sawtooth', 0.055), i * 65));
+      }
+
+      renderShieldPips();
+      applyDisguise(state.dodgeCount);
+    }
+
+    function handlePowerDown(e) {
+      if (state.dodgeCount < 5) {
+        dodgePowerBtn('click');
+        return;
+      }
+      if (bootDone || bootInterval) return;
+      if (e && e.preventDefault) e.preventDefault();
+      try { if (e && e.currentTarget && e.pointerId !== undefined) e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {}
+
+      const fill = document.getElementById('boot-bar-fill');
+      const pctEl = document.getElementById('boot-pct');
+      const lbl = document.getElementById('boot-label');
+      const wrap = document.getElementById('boot-bar-wrap');
+      lbl.textContent = 'CHARGING CAPACITORS...';
+
+      bootInterval = setInterval(() => {
+        bootPct = Math.min(100, bootPct + 2.3);
+
+        // Stabilizer hiccup at 88% -> clicks back down to 42%!
+        if (!bootHiccupDone && bootPct >= 88) {
+          bootHiccupDone = true;
+          bootPct = 42;
+          chipTone(120, 0.07, 'sawtooth', 0.06);
+          setTimeout(() => chipTone(240, 0.06, 'square', 0.05), 80);
+          wrap.classList.remove('anim-shake'); void wrap.offsetWidth; wrap.classList.add('anim-shake');
+          lbl.textContent = '⚡ STABILIZER CLICKED! KEEP HOLDING!';
+          setBestieMood('evil');
+          document.getElementById('dodge-quip').innerHTML =
+            `<strong class="text-gold">BESTIE:</strong> "OOPS! STABILIZER TRIPPED. DON'T LET GO!"`;
+        } else if (bootHiccupDone && !bootFlickerDone && bootPct >= 94) {
+          bootFlickerDone = true;
+          const dim = document.getElementById('inverter-dim');
+          dim.classList.remove('hidden');
+          chipTone(95, 0.14, 'sawtooth', 0.05);
+          lbl.textContent = '⚡ GRID DROP! SWITCHING TO INVERTER...';
+          setTimeout(() => dim.classList.add('hidden'), 550);
+        } else if (bootHiccupDone && bootPct < 100) {
+          lbl.textContent = 'STABILIZER LOCKED — KEEP HOLDING!';
+        }
+
+        const shown = Math.floor(bootPct);
+        fill.style.width = `${shown}%`;
+        pctEl.textContent = `${shown}%`;
+        if (shown % 12 === 0) chipTone(220 + shown * 4, 0.03, 'square', 0.025);
+
+        if (bootPct >= 100) {
+          bootDone = true;
+          cancelPowerHold();
+          fill.className = 'px-bar-fill text-mint';
+          lbl.textContent = '★ COMPRESSOR ONLINE! ★';
+          document.getElementById('elusive-power-label').textContent = 'BOOTED!';
+          // Heavy relay clunk + fanfare
+          chipTone(140, 0.12, 'sawtooth', 0.07);
+          setTimeout(sfxWin, 110);
+          setTimeout(() => { startQuiz(); }, 460);
+        }
+      }, 42);
+    }
+
+    function handlePowerUp() {
+      if (state.dodgeCount < 5 || bootDone || !bootInterval) return;
+      cancelPowerHold();
+      bootPct = 0;
+      bootHiccupDone = false;
+      bootFlickerDone = false;
+      document.getElementById('inverter-dim').classList.add('hidden');
+      document.getElementById('boot-bar-fill').style.width = '0%';
+      document.getElementById('boot-pct').textContent = '0%';
+      document.getElementById('boot-label').textContent = 'TOO EARLY! HOLD UNTIL 100%.';
+      sfxFail();
+      setBestieMood('angry');
+      document.getElementById('dodge-quip').innerHTML =
+        `<strong class="text-red">BESTIE:</strong> "YOU LET GO! MY COMPRESSOR IS DISAPPOINTED."`;
+    }
+
+    // =========================================================================
+    // SCREEN 3: 5-QUESTION OZONE QUIZ (3 HP + CATEGORY C MOCKERY)
+    // =========================================================================
+    function buildQuiz() {
+      const u = UNITS[state.unit || 'rankine'];
+      const freezing = u.fromC(0).toFixed(1) + u.symbol;
+      const boiling = u.fromC(100).toFixed(1) + u.symbol;
+      const comfy = u.fromC(24).toFixed(1) + u.symbol;
+      return [
+        {
+          q: '1. WHAT ACTUALLY IS THE OZONE LAYER?',
+          opts: [
+            { text: "EARTH'S SPF 5000 UV SUNSCREEN", ok: true },
+            { text: 'LIMITED-EDITION SPARKLING WATER', ok: false },
+            { text: 'VIP ROOFTOP LOUNGE FOR CLOUDS', ok: false }
+          ]
+        },
+        {
+          q: '2. AC AT ARCTIC TEMPS + HOODIE + 2 BLANKETS = ?',
+          opts: [
+            { text: 'ICONIC INDOOR WINTER VLOG VIBES', ok: false },
+            { text: 'OZONE EMOTIONALLY BETRAYED', ok: true },
+            { text: 'PEAK FISCAL RESPONSIBILITY', ok: false }
+          ]
+        },
+        {
+          q: `3. IN ${u.name.toUpperCase()} (${u.symbol}), WHICH VALUE IS ROOM TEMP (${comfy})?`,
+          opts: [
+            { text: `${freezing} (NICE & CRISP)`, ok: false },
+            { text: `${comfy} (REASONABLE HUMAN)`, ok: true },
+            { text: `${boiling} (STEAM MODE)`, ok: false }
+          ]
+        },
+        {
+          q: "4. IT'S 22°C & BREEZY OUTSIDE. YOUR MOVE?",
+          opts: [
+            { text: 'RUN 3 ACs TO ASSERT DOMINANCE', ok: false },
+            { text: 'SLEEP INSIDE THE FRIDGE', ok: false },
+            { text: 'OPEN A WINDOW LIKE AN ADULT', ok: true }
+          ]
+        },
+        {
+          q: "5. FINAL OATH: WON'T SET AC COLDER THAN YOUR EX'S HEART?",
+          opts: [
+            { text: 'I SWEAR ON MY ELECTRIC BILL', ok: true },
+            { text: 'NO PROMISES, I LIKE PENGUINS', ok: false },
+            { text: 'MY EX IS ALREADY 150°De', ok: false }
+          ]
+        }
+      ];
+    }
+
+    let activeQuiz = [];
+    function startQuiz() {
+      activeQuiz = buildQuiz();
+      state.quizIndex = 0;
+      state.quizHearts = 3;
+      state.shameCount = 0;
+      document.getElementById('shame-val').textContent = '0';
+      setBestieMood('evil');
+      renderQuizStep();
+      showScreen('screen-quiz');
+    }
+
+    function renderQuizStep() {
+      const item = activeQuiz[state.quizIndex];
+      document.getElementById('quiz-step-label').textContent = `Q ${state.quizIndex + 1} / ${activeQuiz.length}`;
+      document.getElementById('quiz-hearts').innerHTML = renderHeartsHtml(state.quizHearts, 3);
+      document.getElementById('quiz-progress-bar').style.width = `${((state.quizIndex + 1) / activeQuiz.length) * 100}%`;
+      document.getElementById('quiz-q-text').textContent = item.q;
+      document.getElementById('quiz-roast-box').classList.add('hidden');
+
+      const opts = document.getElementById('quiz-opts');
+      opts.innerHTML = '';
+      item.opts.forEach(o => {
+        const b = document.createElement('button');
+        b.className = 'px-btn px-btn-slate w-full justify-start text-left py-3 px-3-5 text-xs';
+        b.textContent = `▶ ${o.text}`;
+        b.onclick = () => checkQuizAnswer(o);
+        opts.appendChild(b);
+      });
+    }
+
+    function checkQuizAnswer(o) {
+      const box = document.getElementById('quiz-roast-box');
+      const title = document.getElementById('quiz-roast-title');
+      const msg = document.getElementById('quiz-roast-msg');
+      const card = document.getElementById('quiz-card');
+      box.classList.remove('hidden');
+
+      if (o.ok) {
+        chipTone(680, 0.1, 'square', 0.05);
+        setBestieMood('happy');
+        title.textContent = '★ CORRECT!';
+        title.className = 'text-xs font-black text-mint';
+        msg.textContent = pick(DIALOGUE.quizCorrect);
+        msg.className = 'text-xs text-mint-hi';
+        setTimeout(() => {
+          state.quizIndex++;
+          if (state.quizIndex < activeQuiz.length) renderQuizStep();
+          else {
+            sfxWin();
+            launchConfetti();
+            enterMainDashboard();
+          }
+        }, 720);
+      } else {
+        sfxFail();
+        state.shameCount++;
+        state.quizHearts--;
+        setBestieMood('angry');
+        document.getElementById('shame-val').textContent = state.shameCount;
+        document.getElementById('quiz-hearts').innerHTML = renderHeartsHtml(state.quizHearts, 3);
+        card.classList.remove('anim-shake'); void card.offsetWidth; card.classList.add('anim-shake');
+        title.textContent = `✕ MOCKERY LVL ${state.shameCount} // -1 HP`;
+        title.className = 'text-xs font-black text-red';
+        msg.textContent = pick(DIALOGUE.quizWrong);
+        msg.className = 'text-xs text-pink';
+
+        if (state.quizHearts <= 0) {
+          setTimeout(() => {
+            showToast('QUIZ GAME OVER!', '0 HEARTS LEFT. RESTARTING FROM QUESTION 1.');
+            startQuiz();
+          }, 980);
+        }
+      }
+    }
+
+    // =========================================================================
+    // SCREEN 4: MAIN DASHBOARD
+    // =========================================================================
+    function enterMainDashboard() {
+      document.getElementById('quick-unit-switch').value = state.unit;
+      setBestieMood('judgy', pick(DIALOGUE.welcome));
+      renderSettingsCards();
+      updateMainUI();
+      showScreen('screen-main');
+      showToast('AC ONLINE // HARD MODE', '1 WIN = 1 EDIT. CLOSING WITHOUT SAVING KEEPS YOUR CREDIT.');
+    }
+
+    // INVARIANT CHECK: Switching units NEVER modifies state.credits or bypasses games!
+    function switchUnitLive(newUnit) {
+      state.unit = newUnit;
+      updateMainUI();
+      renderSettingsCards();
+      setBestieMood('judgy', UNITS[newUnit].quip);
+      showToast(`SCALE -> ${UNITS[newUnit].name.toUpperCase()}`, 'ALL LOCKED SETTINGS REMAIN LOCKED.');
+    }
+
+    function renderSettingsCards() {
+      const grid = document.getElementById('settings-grid');
+      const cards = [
+        { game: 'whack',  label: 'TEMP NUDGE',  value: fmtTemp(state.tempC), sub: '±1°C / ±2°C' },
+        { game: 'slide',  label: 'EXACT TEMP',  value: fmtTemp(state.tempC), sub: 'PRECISION DIAL' },
+        { game: 'simon',  label: 'FAN SPEED',   value: state.fan,            sub: 'SILENT → TURBO' },
+        { game: 'catch',  label: 'CHILL BOOST', value: state.boost,          sub: 'ECO / STD / MAX' },
+        { game: 'pipes',  label: 'OP MODE',     value: state.mode,           sub: 'COOL / HEAT / DRY' },
+        { game: 'reflex', label: 'LOUVER TILT', value: `${state.swing}°`,    sub: '0° → 90°' },
+        { game: 'merge',  label: 'SHUTOFF TMR', value: state.timer === 0 ? 'OFF' : `${state.timer}M`, sub: 'AUTO-OFF' },
+        { game: 'memory', label: 'SLEEP MODE',  value: state.sleepMode,      sub: 'NIGHT PROFILE' }
+      ];
+
+      grid.innerHTML = '';
+      cards.forEach(c => {
+        const g = GAMES[c.game];
+        const hasCredit = state.credits[g.settingKey] === 1;
+        const cleared = !!state.gamesWonSet[c.game];
+        const card = document.createElement('div');
+        card.className = `${hasCredit ? 'px-panel-mint' : 'px-panel'} p-3-5 flex flex-col justify-between gap-3`;
+        card.innerHTML = `
+          <div class="stack-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                ${spriteSvg(g.sprite, 24)}
+                <div class="min-w-0">
+                  <div class="text-xs font-black text-white truncate">${c.label}</div>
+                  <div class="text-10 text-muted truncate">${c.sub}${cleared ? ' ★' : ''}</div>
+                </div>
+              </div>
+              <span class="px-chip ${hasCredit ? 'bg-mint text-ink' : g.diffCls} shrink-0 text-9">
+                ${hasCredit ? 'UNLOCKED' : g.diff}
+              </span>
+            </div>
+            <div class="px-well px-2-5 py-2 font-black text-base ${hasCredit ? 'text-mint' : 'text-cyan'} truncate">
+              ${c.value}
+            </div>
+          </div>
+          <button onclick="requestSettingAction('${c.game}', '${g.settingKey}')"
+            class="px-btn ${hasCredit ? 'px-btn-mint' : 'px-btn-cyan'} w-full py-2 px-2 text-10 leading-tight">
+            <span>${hasCredit ? '★ EDIT NOW (1 CREDIT)' : `▶ PLAY ${g.short} TO EDIT`}</span>
+          </button>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function requestSettingAction(gameId, settingKey) {
+      // Strictly route through credit check: 1 credit opens editor; 0 credits forces mini-game!
+      if (settingKey !== 'apply' && state.credits[settingKey] === 1) {
+        openAdjustModal(settingKey);
+        return;
+      }
+      openGameModal(gameId, settingKey);
+    }
+
+    function computeBillAndBear() {
+      const fanCost = { SILENT: 0, LOW: 2, MEDIUM: 4, HIGH: 7, TURBO: 12 }[state.fan] || 4;
+      const boostCost = { 'ECO LEAF': -3, STANDARD: 0, ARCTIC: 9 }[state.boost] || 0;
+      const modeMult = { COOL: 1.0, HEAT: 1.15, DRY: 0.8, FAN: 0.3, AUTO: 0.9 }[state.mode] || 1.0;
+      const tempDelta = Math.max(0, 26 - state.tempC); // every degree below 26 costs extra
+      const billRs = Math.max(2, Math.round((8 + tempDelta * 2.1 + fanCost + boostCost) * modeMult));
+
+      let bearPct = Math.round(100 - tempDelta * 6.5 - (fanCost * 1.6) - Math.max(0, boostCost * 1.8));
+      if (state.mode === 'FAN') bearPct += 22;
+      if (state.timer >= 600) bearPct -= 15;
+      bearPct = Math.max(4, Math.min(100, bearPct));
+      return { billRs, bearPct };
+    }
+
+    function updateThermalFx() {
+      const fx = document.getElementById('thermal-fx');
+      if (!fx) return;
+      if (state.tempC <= 18.5) {
+        const strength = (18.5 - state.tempC) / 2.5; // 0..1 at 16°C
+        fx.style.opacity = (0.35 + strength * 0.55).toFixed(2);
+        fx.style.boxShadow = `inset 0 0 ${28 + strength * 42}px rgba(72, 229, 255, ${0.28 + strength * 0.32}), inset 0 0 0 4px rgba(181, 246, 255, ${0.18 + strength * 0.25})`;
+      } else if (state.tempC >= 27.5) {
+        const strength = (state.tempC - 27.5) / 2.5; // 0..1 at 30°C
+        fx.style.opacity = (0.35 + strength * 0.5).toFixed(2);
+        fx.style.boxShadow = `inset 0 0 ${28 + strength * 42}px rgba(255, 110, 48, ${0.28 + strength * 0.32}), inset 0 0 0 4px rgba(255, 209, 71, ${0.16 + strength * 0.22})`;
+      } else {
+        fx.style.opacity = '0';
+        fx.style.boxShadow = 'none';
+      }
+    }
+
+    function toggleFx() {
+      const off = document.body.classList.toggle('fx-off');
+      document.getElementById('fx-btn').textContent = off ? 'FX:OFF' : 'FX:ON';
+    }
+
+    function openEcoEnding() {
+      state.ambientC = 24.0;
+      document.getElementById('eco-bestie-avatar').innerHTML = spriteSvg('ozoneHappy', 42);
+      document.getElementById('eco-temp').textContent = fmtTemp(24.0);
+      setBestieMood('happy', '"FRESH AIR! THANK YOU FOR SHOWING MERCY TO THE SKY."');
+      unlockAchievement('touchGrass');
+      updateMainUI();
+      document.getElementById('eco-modal').classList.remove('hidden');
+    }
+
+    function closeEcoModal() {
+      document.getElementById('eco-modal').classList.add('hidden');
+    }
+
+    function updateMainUI() {
+      const u = UNITS[state.unit];
+      const { billRs, bearPct } = computeBillAndBear();
+      document.getElementById('hdr-scale-name').textContent = `${u.name.toUpperCase()} (${u.symbol})`;
+      document.getElementById('hdr-delisle-note').classList.toggle('hidden', state.unit !== 'delisle');
+      document.getElementById('ac-lcd').textContent = fmtTemp(state.tempC);
+      document.getElementById('ambient-temp').textContent = fmtTemp(state.ambientC);
+      document.getElementById('sum-temp').textContent = fmtTemp(state.tempC);
+      document.getElementById('sum-mode').textContent = state.mode;
+      document.getElementById('sum-fan').textContent = state.fan;
+      document.getElementById('sum-boost').textContent = state.boost;
+      document.getElementById('sum-swing').textContent = `${state.swing}°`;
+      document.getElementById('sum-timer').textContent = `${state.timer === 0 ? 'OFF' : state.timer + 'M'}/${state.sleepMode}`;
+      document.getElementById('est-bill').textContent = `₹${billRs}/HR`;
+      document.getElementById('bear-pct').textContent = `${bearPct}%`;
+      const bearBar = document.getElementById('bear-bar');
+      bearBar.style.width = `${bearPct}%`;
+      bearBar.className = `px-bar-fill ${bearPct >= 60 ? 'text-mint' : bearPct >= 30 ? 'text-gold' : 'text-red'}`;
+      document.getElementById('games-won-badge').textContent = `W:${state.gamesWon}`;
+      document.getElementById('games-lost-badge').textContent = `L:${state.gamesLost}`;
+      document.getElementById('streak-badge').textContent = `★${state.streak}`;
+      document.getElementById('edits-count').textContent = state.totalChanges;
+      document.getElementById('ach-count-label').textContent = `${Object.keys(state.achievements).length}/${ACHIEVEMENTS.length}`;
+      document.getElementById('ac-louver-bar').style.transform = `rotate(${(state.swing - 45) * 0.35}deg)`;
+      document.getElementById('header-fan-icon').className = state.fan === 'TURBO' ? 'inline-block anim-spin-fast' : 'inline-block anim-spin-slow';
+      updateThermalFx();
+    }
+
+    function openGamePicker() {
+      const list = document.getElementById('picker-list');
+      list.innerHTML = '';
+      Object.values(GAMES).forEach(g => {
+        const hasCredit = g.settingKey !== 'apply' && state.credits[g.settingKey] === 1;
+        const b = document.createElement('button');
+        b.className = `px-btn ${hasCredit ? 'px-btn-mint' : 'px-btn-slate'} p-2-5 justify-start text-left gap-2-5`;
+        b.innerHTML = `
+          ${spriteSvg(g.sprite, 26)}
+          <div class="min-w-0">
+            <div class="flex items-center gap-1-5 flex-wrap">
+              <span class="text-11 font-black truncate">${g.title}</span>
+              <span class="px-chip ${hasCredit ? 'bg-well text-mint' : g.diffCls} text-9">${hasCredit ? '1 CREDIT' : g.diff}</span>
+            </div>
+            <div class="text-10 ${hasCredit ? 'text-deep-cyan' : 'text-muted'}">→ ${g.settingLabel}</div>
+          </div>
+        `;
+        b.onclick = () => {
+          document.getElementById('picker-modal').classList.add('hidden');
+          requestSettingAction(g.id, g.settingKey);
+        };
+        list.appendChild(b);
+      });
+      document.getElementById('picker-modal').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // MINI-GAME ENGINE
+    // =========================================================================
+    let gameCleanup = null;
+    let activeSettingKey = null;
+    let activeGameId = null;
+
+    function clearRunningGame() {
+      if (typeof gameCleanup === 'function') {
+        gameCleanup();
+        gameCleanup = null;
+      }
+    }
+
+    function setModalBestie(spriteName) {
+      document.getElementById('gm-bestie-avatar').innerHTML = spriteSvg(spriteName, 26);
+    }
+
+    function openGameModal(gameId, settingKey) {
+      // Prevent opening a game to farm stacked credits if already holding 1 credit
+      if (settingKey !== 'apply' && state.credits[settingKey] === 1) {
+        openAdjustModal(settingKey);
+        return;
+      }
+      clearRunningGame();
+      const g = GAMES[gameId];
+      activeSettingKey = settingKey;
+      activeGameId = gameId;
+
+      document.getElementById('gm-sprite-slot').innerHTML = spriteSvg(g.sprite, 22);
+      document.getElementById('gm-title').textContent = g.title;
+      const diffEl = document.getElementById('gm-diff');
+      diffEl.textContent = g.diff;
+      diffEl.className = `px-chip ${g.diffCls} text-10`;
+      document.getElementById('gm-subtitle').textContent = `REWARD: ${g.settingLabel}`;
+
+      // History-aware taunt when player has lost this game before!
+      const priorLosses = state.gameLosses[gameId] || 0;
+      let introLine = g.quote;
+      if (priorLosses >= 2 && HISTORY_ROASTS[gameId]) {
+        introLine = HISTORY_ROASTS[gameId].replace('{N}', priorLosses + 1);
+      } else if (state.gamesLost >= 3 && Math.random() < 0.5) {
+        introLine = pick(DIALOGUE.gameStart);
+      }
+      document.getElementById('gm-quote').textContent = introLine;
+      setModalBestie('ozoneEvil');
+      setBestieMood('evil', pick(DIALOGUE.gameStart));
+
+      document.getElementById('gm-roast').textContent = '';
+      document.getElementById('gm-status').textContent = 'LOADING...';
+      document.getElementById('gm-hearts').innerHTML = '';
+      document.getElementById('game-modal').classList.remove('hidden');
+
+      const body = document.getElementById('gm-body');
+      body.innerHTML = '';
+
+      switch (gameId) {
+        case 'whack':  startWhackGame(body); break;
+        case 'slide':  startSlidePuzzle(body); break;
+        case 'simon':  startSimonGame(body); break;
+        case 'catch':  startCatchGame(body); break;
+        case 'pipes':  startPipeGame(body); break;
+        case 'reflex': startReflexGame(body); break;
+        case 'merge':  startMergeGame(body); break;
+        case 'memory': startMemoryGame(body); break;
+        case 'goal':   startGoalGame(body); break;
+      }
+    }
+
+    function closeGameModal() {
+      clearRunningGame();
+      document.getElementById('game-modal').classList.add('hidden');
+      setBestieMood('judgy');
+    }
+    function setGameStatus(txt) { document.getElementById('gm-status').textContent = txt; }
+    function setGameHearts(cur, max) { document.getElementById('gm-hearts').innerHTML = renderHeartsHtml(cur, max); }
+    function setGameRoast(txt) { document.getElementById('gm-roast').textContent = txt; }
+
+    function handleGameLoss(gameId, msg, restartFn, body) {
+      clearRunningGame();
+      state.gamesLost++;
+      state.gameLosses[gameId] = (state.gameLosses[gameId] || 0) + 1;
+      state.streak = 0;
+      sfxFail();
+      setModalBestie('ozoneAngry');
+      const lossLine = pick(DIALOGUE.gameLose);
+      document.getElementById('gm-quote').textContent = lossLine;
+      setBestieMood('angry', lossLine);
+      if (state.gamesLost >= 5) unlockAchievement('mercy');
+      saveMemory();
+      updateMainUI();
+      setGameRoast(msg);
+
+      const aligns = ['justify-start', 'justify-center', 'justify-between'];
+      const wrap = document.createElement('div');
+      wrap.className = `mt-3 flex w-full ${pick(aligns)}`;
+      if (wrap.className.includes('justify-between')) {
+        const spacer = document.createElement('span');
+        spacer.textContent = '';
+        wrap.appendChild(spacer);
+      }
+      const retry = document.createElement('button');
+      retry.className = 'px-btn px-btn-gold px-4 py-2 text-xs';
+      retry.textContent = '↺ TRY AGAIN';
+      retry.onclick = () => {
+        setGameRoast('');
+        setModalBestie('ozoneEvil');
+        body.innerHTML = '';
+        restartFn(body);
+      };
+      wrap.appendChild(retry);
+      body.appendChild(wrap);
+    }
+
+    let fwTimer = null;
+    function showFakeFirmwareThen(cb) {
+      const fw = document.getElementById('fw-modal');
+      const msg = document.getElementById('fw-msg');
+      const bar = document.getElementById('fw-bar');
+      fw.classList.remove('hidden');
+      msg.textContent = 'INSTALLING COOLING DRIVERS... 99%';
+      bar.style.width = '99%';
+      clearTimeout(fwTimer);
+      fwTimer = setTimeout(() => {
+        msg.textContent = 'ALMOST... RETICULATING FREON... 99%';
+        fwTimer = setTimeout(() => {
+          fw.classList.add('hidden');
+          cb();
+        }, 1200);
+      }, 1400);
+    }
+
+    function handleGameWin() {
+      clearRunningGame();
+      state.gamesWon++;
+      state.streak++;
+      if (activeGameId && activeGameId !== 'goal') {
+        state.gamesWonSet[activeGameId] = true;
+      }
+      saveMemory();
+      sfxWin();
+      launchConfetti();
+
+      const winLine = pick(DIALOGUE.gameWin);
+      setBestieMood('happy', winLine);
+      if (state.streak >= 3) unlockAchievement('genius');
+      if (MAIN_GAME_IDS.every(id => state.gamesWonSet[id])) unlockAchievement('thermalGod');
+
+      document.getElementById('game-modal').classList.add('hidden');
+
+      if (activeSettingKey === 'apply') {
+        state.ambientC = Math.max(16, Math.min(32, state.tempC + (Math.random() * 1.2 - 0.3)));
+        updateMainUI();
+        renderSettingsCards();
+        openVictoryModal();
+        return;
+      }
+
+      // INVARIANT: A win unlocks EXACTLY 1 edit credit for that specific setting.
+      const earnedKey = activeSettingKey;
+      state.credits[earnedKey] = 1;
+      updateMainUI();
+      renderSettingsCards();
+
+      if (state.gamesWon % 3 === 0) {
+        showFakeFirmwareThen(() => openAdjustModal(earnedKey));
+      } else {
+        openAdjustModal(earnedKey);
+      }
+    }
+
+    // =========================================================================
+    // FINAL COMPLETION RECEIPT MODAL (Displays EVERY final setting!)
+    // =========================================================================
+    let bltTimer = null;
+    function openVictoryModal() {
+      document.getElementById('victory-bestie-avatar').innerHTML = spriteSvg('ozoneHappy', 42);
+      document.getElementById('victory-quote').textContent = pick(DIALOGUE.completion);
+      const u = UNITS[state.unit];
+      const { billRs, bearPct } = computeBillAndBear();
+      const rows = [
+        ['SCALE',         `${u.name.toUpperCase()} (${u.symbol})`, 'text-cyan'],
+        ['TARGET TEMP',   fmtTemp(state.tempC),                     'text-cyan'],
+        ['ROOM AMBIENT',  fmtTemp(state.ambientC),                  'text-gold'],
+        ['OP MODE',       state.mode,                               'text-cyan-hi'],
+        ['FAN SPEED',     state.fan,                                'text-violet'],
+        ['CHILL BOOST',   state.boost,                              'text-mint'],
+        ['LOUVER TILT',   `${state.swing}°`,                        'text-cyan'],
+        ['SHUTOFF TMR',   state.timer === 0 ? 'OFF (ETERNAL)' : `${state.timer} MIN`, 'text-gold'],
+        ['SLEEP MODE',    state.sleepMode,                          'text-mint'],
+        ['EST. BILL',     `₹${billRs}/HR`,                          'text-gold'],
+        ['BEAR APPROVAL', `${bearPct}%`,                            bearPct >= 60 ? 'text-mint' : bearPct >= 30 ? 'text-gold' : 'text-red']
+      ];
+      const receipt = document.getElementById('victory-receipt');
+      receipt.innerHTML = rows.map(([k, v, cls]) => `
+        <div class="px-well p-2 flex items-center justify-between gap-2 text-11">
+          <span class="text-muted font-bold">${k}</span>
+          <span class="font-black ${cls}">${v}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('victory-stats').textContent = `W:${state.gamesWon} | L:${state.gamesLost} | EDITS:${state.totalChanges}`;
+      document.getElementById('victory-ach').textContent = `TROPHIES: ${Object.keys(state.achievements).length}/${ACHIEVEMENTS.length}`;
+
+      // Brief irritating Bluetooth -> IR Blaster retry animation before revealing receipt
+      const bltBox = document.getElementById('victory-blt-status');
+      const bltTxt = document.getElementById('victory-blt-text');
+      const bltBar = document.getElementById('victory-blt-bar');
+      const content = document.getElementById('victory-content');
+      bltBox.classList.remove('hidden');
+      content.classList.add('hidden');
+      bltTxt.textContent = 'SENDING VIA BLUETOOTH...';
+      bltBar.style.width = '38%';
+      clearTimeout(bltTimer);
+      bltTimer = setTimeout(() => {
+        sfxFail();
+        bltTxt.textContent = 'BLUETOOTH FAILED → TRYING IR BLASTER...';
+        bltBar.style.width = '76%';
+        bltTimer = setTimeout(() => {
+          sfxWin();
+          bltBox.classList.add('hidden');
+          content.classList.remove('hidden');
+        }, 850);
+      }, 800);
+
+      document.getElementById('victory-modal').classList.remove('hidden');
+    }
+    function closeVictoryModal() {
+      clearTimeout(bltTimer);
+      document.getElementById('victory-modal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // GAME 1 (HARD): WHACK-A-THERMOMETER
+    // =========================================================================
+    function startWhackGame(body) {
+      const targetC = [18, 20, 22, 24][Math.floor(Math.random() * 4)];
+      const targetLabel = fmtTemp(targetC);
+      const decoys = [targetC - 2, targetC - 1, targetC + 1, targetC + 2, targetC + 3, targetC - 3];
+      let hits = 0, hp = 3, active = true;
+
+      setGameHearts(hp, 3);
+      setGameStatus(`HIT ${targetLabel} ONLY! [${hits}/6]`);
+
+      const grid = document.createElement('div');
+      grid.className = 'grid grid-3 gap-2 w-full';
+      grid.style.maxWidth = '340px';
+      const cells = [];
+      for (let i = 0; i < 9; i++) {
+        const b = document.createElement('button');
+        b.className = 'px-well whack-cell flex flex-col items-center justify-center text-xs font-black text-dim cursor-pointer';
+        b.textContent = '--';
+        grid.appendChild(b);
+        cells.push(b);
+      }
+      body.appendChild(grid);
+
+      function spawn() {
+        if (!active) return;
+        cells.forEach(c => {
+          c.className = 'px-well whack-cell flex flex-col items-center justify-center text-xs font-black text-dim cursor-pointer';
+          c.textContent = '··';
+          c.onclick = () => {
+            if (!active) return;
+            hp--;
+            setGameHearts(hp, 3);
+            setGameRoast('SWUNG AT EMPTY AIR! -1 HP');
+            sfxFail();
+            if (hp <= 0) {
+              active = false;
+              handleGameLoss('whack', '0 HP! WHACKING AIR IS NOT COOL.', startWhackGame, body);
+            }
+          };
+        });
+
+        const picks = new Set();
+        while (picks.size < 5) picks.add(Math.floor(Math.random() * 9));
+        [...picks].forEach((cellIdx, i) => {
+          const isTarget = i === 0;
+          const valC = isTarget ? targetC : decoys[Math.floor(Math.random() * decoys.length)];
+          const cell = cells[cellIdx];
+          cell.className = 'px-btn px-btn-slate whack-cell flex-col gap-1 text-11 p-1';
+          cell.innerHTML = `${spriteSvg('thermo', 20)}<span>${fmtTemp(valC)}</span>`;
+          cell.onclick = () => {
+            if (!active) return;
+            if (isTarget) {
+              hits++;
+              chipTone(560 + hits * 95, 0.08, 'square', 0.05);
+              cell.className = 'px-btn px-btn-mint whack-cell flex-col text-11';
+              cell.innerHTML = `<span>★</span><span>HIT!</span>`;
+              cell.onclick = null;
+              setGameRoast(`SNIPED! ${6 - hits} TO GO.`);
+              setGameStatus(`HIT ${targetLabel} ONLY! [${hits}/6]`);
+              if (hits >= 6) {
+                active = false;
+                clearInterval(iv);
+                setTimeout(handleGameWin, 280);
+              }
+            } else {
+              hp--;
+              hits = Math.max(0, hits - 1);
+              sfxFail();
+              setGameHearts(hp, 3);
+              setGameStatus(`HIT ${targetLabel} ONLY! [${hits}/6]`);
+              setGameRoast(`DECOY ${fmtTemp(valC)}! -1 HIT & -1 HP!`);
+              cell.classList.add('anim-shake');
+              if (hp <= 0) {
+                active = false;
+                handleGameLoss('whack', `K.O.! WHACKED ${fmtTemp(valC)} INSTEAD.`, startWhackGame, body);
+              }
+            }
+          };
+        });
+      }
+
+      spawn();
+      const iv = setInterval(spawn, 1250);
+      gameCleanup = () => { active = false; clearInterval(iv); };
+    }
+
+    // =========================================================================
+    // GAME 2 (HARD): 3×3 SLIDING TEMPERATURE PUZZLE (Right tiles shown GREEN!)
+    // =========================================================================
+    function startSlidePuzzle(body) {
+      const tempsC = [16, 18, 20, 22, 24, 26, 28, 30];
+      let board = [1, 2, 3, 4, 5, 6, 7, 8, 0];
+
+      // Deep guaranteed-solvable scramble (>= 6 tiles displaced)
+      let lastBlank = -1;
+      for (let m = 0; m < 42 || board.filter((v, i) => v !== 0 && v !== i + 1).length < 6; m++) {
+        const blank = board.indexOf(0);
+        const r = Math.floor(blank / 3), c = blank % 3;
+        const neigh = [];
+        if (r > 0) neigh.push(blank - 3);
+        if (r < 2) neigh.push(blank + 3);
+        if (c > 0) neigh.push(blank - 1);
+        if (c < 2) neigh.push(blank + 1);
+        const valid = neigh.filter(n => n !== lastBlank);
+        const pickIdx = valid[Math.floor(Math.random() * valid.length)];
+        [board[blank], board[pickIdx]] = [board[pickIdx], board[blank]];
+        lastBlank = blank;
+      }
+
+      let movesLeft = 55, timeLeft = 75, alive = true;
+      setGameHearts(1, 1);
+
+      const hintTxt = state.unit === 'delisle'
+        ? 'DESC °De (GREEN=RIGHT)'
+        : `ASC ${UNITS[state.unit].symbol} (GREEN=RIGHT)`;
+      setGameStatus(`${hintTxt} | M:${movesLeft} T:${timeLeft}S`);
+
+      const grid = document.createElement('div');
+      grid.className = 'grid grid-3 gap-2 w-full px-well p-2-5';
+      grid.style.maxWidth = '310px';
+      body.appendChild(grid);
+
+      const timer = setInterval(() => {
+        if (!alive) return;
+        timeLeft--;
+        setGameStatus(`${hintTxt} | M:${movesLeft} T:${timeLeft}S`);
+        if (timeLeft <= 0) {
+          alive = false;
+          handleGameLoss('slide', 'TIME OUT! 8 NUMBERS DEFEATED YOU.', startSlidePuzzle, body);
+        }
+      }, 1000);
+
+      function isSolved() {
+        for (let i = 0; i < 8; i++) if (board[i] !== i + 1) return false;
+        return board[8] === 0;
+      }
+
+      function render() {
+        grid.innerHTML = '';
+        board.forEach((tile, idx) => {
+          const btn = document.createElement('button');
+          if (tile === 0) {
+            btn.className = 'slide-empty';
+          } else {
+            // Right tiles highlighted in crisp mint GREEN as requested!
+            const rightSpot = tile === idx + 1;
+            btn.className = `px-btn ${rightSpot ? 'px-btn-mint' : 'px-btn-slate'} slide-tile text-xs font-black`;
+            btn.textContent = fmtTemp(tempsC[tile - 1], 1);
+            btn.onclick = () => {
+              if (!alive) return;
+              const blank = board.indexOf(0);
+              const r1 = Math.floor(idx / 3), c1 = idx % 3;
+              const r2 = Math.floor(blank / 3), c2 = blank % 3;
+              if (Math.abs(r1 - r2) + Math.abs(c1 - c2) === 1) {
+                [board[blank], board[idx]] = [board[idx], board[blank]];
+                movesLeft--;
+                chipTone(340 + tile * 35, 0.05, 'square', 0.04);
+                setGameStatus(`${hintTxt} | M:${movesLeft} T:${timeLeft}S`);
+                render();
+                if (isSolved()) {
+                  alive = false;
+                  clearInterval(timer);
+                  setGameRoast('ALL GREEN! SURPRISINGLY COMPETENT.');
+                  setTimeout(handleGameWin, 320);
+                } else if (movesLeft <= 0) {
+                  alive = false;
+                  handleGameLoss('slide', 'OUT OF MOVES! TRY USING CORNERS.', startSlidePuzzle, body);
+                }
+              } else {
+                setGameRoast('SLIDE ADJACENT TO THE EMPTY SLOT!');
+              }
+            };
+          }
+          grid.appendChild(btn);
+        });
+      }
+      render();
+      gameCleanup = () => { alive = false; clearInterval(timer); };
+    }
+
+    // =========================================================================
+    // GAME 3 (HARD): REMEMBER THE BREEZE (4 Rounds: 3→4→5→6)
+    // =========================================================================
+    function startSimonGame(body) {
+      const dirs = [
+        { id: 0, label: 'N ▲', cls: 'px-btn-cyan', freq: 392 },
+        { id: 1, label: 'E ▶', cls: 'px-btn-mint', freq: 523 },
+        { id: 2, label: 'S ▼', cls: 'px-btn-gold', freq: 659 },
+        { id: 3, label: 'W ◀', cls: 'px-btn-violet', freq: 784 }
+      ];
+      let seq = [], round = 1, userIdx = 0, locked = true, timers = [];
+
+      const grid = document.createElement('div');
+      grid.className = 'grid grid-2 gap-3 w-full';
+      grid.style.maxWidth = '290px';
+      const btns = dirs.map(d => {
+        const b = document.createElement('button');
+        b.className = `px-btn ${d.cls} simon-btn flex-col gap-1 text-xs`;
+        b.innerHTML = `${spriteSvg('fan', 26)}<span>${d.label}</span>`;
+        b.onclick = () => handleInput(d.id);
+        grid.appendChild(b);
+        return b;
+      });
+      body.appendChild(grid);
+
+      function flash(idx, ms) {
+        const b = btns[idx];
+        b.classList.add('simon-lit');
+        chipTone(dirs[idx].freq, ms / 1000, 'square', 0.05);
+        timers.push(setTimeout(() => b.classList.remove('simon-lit'), ms));
+      }
+
+      function playRound() {
+        locked = true;
+        userIdx = 0;
+        const targetLen = round + 2;
+        while (seq.length < targetLen) seq.push(Math.floor(Math.random() * 4));
+        const flashMs = Math.max(240, 360 - round * 25);
+        const stepMs = Math.max(400, 560 - round * 35);
+
+        setGameStatus(`ROUND ${round}/4 // WATCH ${seq.length} FLASHES`);
+        seq.forEach((col, i) => timers.push(setTimeout(() => flash(col, flashMs), 480 + i * stepMs)));
+        timers.push(setTimeout(() => {
+          locked = false;
+          setGameStatus(`ROUND ${round}/4 // REPEAT ${seq.length} NOW!`);
+        }, 480 + seq.length * stepMs));
+      }
+
+      function handleInput(id) {
+        if (locked) return;
+        flash(id, 170);
+        if (id === seq[userIdx]) {
+          userIdx++;
+          if (userIdx === seq.length) {
+            if (round >= 4) {
+              locked = true;
+              setGameRoast('6-FLASH MEMORY?! ARE YOU A RAM STICK?');
+              setTimeout(handleGameWin, 360);
+            } else {
+              round++;
+              setGameRoast(`NICE! SPEEDING UP FOR ROUND ${round}...`);
+              timers.push(setTimeout(playRound, 650));
+            }
+          }
+        } else {
+          locked = true;
+          handleGameLoss('simon', 'WRONG! NO MERCY REPLAY. RESET TO R1!', startSimonGame, body);
+        }
+      }
+
+      playRound();
+      gameCleanup = () => timers.forEach(clearTimeout);
+    }
+
+    // =========================================================================
+    // GAME 4 (MED+): CATCH THE ICE CUBES
+    // =========================================================================
+    function startCatchGame(body) {
+      let score = 0, hp = 3, misses = 0, bucketX = 180, items = [], tick = 0, wind = 0, alive = true, rafId = 0;
+      const keys = { l: false, r: false };
+
+      setGameHearts(hp, 3);
+      setGameStatus('ICE: 0/12 | MISS: 0/3 | W:-');
+
+      const wrap = document.createElement('div');
+      wrap.className = 'w-full flex flex-col items-center gap-2-5';
+      const canvas = document.createElement('canvas');
+      canvas.width = 360; canvas.height = 240;
+      canvas.className = 'px-canvas touch-none';
+      canvas.style.cursor = 'ew-resize';
+      wrap.appendChild(canvas);
+
+      const controls = document.createElement('div');
+      controls.className = 'flex gap-3';
+      controls.innerHTML = `
+        <button id="cl" class="px-btn px-btn-slate px-5 py-2 text-xs">◀ LEFT</button>
+        <button id="cr" class="px-btn px-btn-slate px-5 py-2 text-xs">RIGHT ▶</button>
+      `;
+      wrap.appendChild(controls);
+      body.appendChild(wrap);
+
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+
+      function movePtr(cx) {
+        const r = canvas.getBoundingClientRect();
+        bucketX = Math.max(24, Math.min(canvas.width - 24, ((cx - r.left) / r.width) * canvas.width));
+      }
+      canvas.addEventListener('pointermove', e => movePtr(e.clientX));
+      canvas.addEventListener('pointerdown', e => movePtr(e.clientX));
+      const kd = e => { if (e.key === 'ArrowLeft' || e.key === 'a') keys.l = true; if (e.key === 'ArrowRight' || e.key === 'd') keys.r = true; };
+      const ku = e => { if (e.key === 'ArrowLeft' || e.key === 'a') keys.l = false; if (e.key === 'ArrowRight' || e.key === 'd') keys.r = false; };
+      window.addEventListener('keydown', kd);
+      window.addEventListener('keyup', ku);
+
+      const bl = controls.querySelector('#cl'), br = controls.querySelector('#cr');
+      bl.onpointerdown = () => { keys.l = true; }; bl.onpointerup = bl.onpointerleave = () => { keys.l = false; };
+      br.onpointerdown = () => { keys.r = true; }; br.onpointerup = br.onpointerleave = () => { keys.r = false; };
+
+      function drawPxIce(x, y) {
+        ctx.fillStyle = '#050711'; ctx.fillRect(x - 11, y - 11, 22, 22);
+        ctx.fillStyle = '#48e5ff'; ctx.fillRect(x - 9, y - 9, 18, 18);
+        ctx.fillStyle = '#128ea8'; ctx.fillRect(x + 2, y + 2, 7, 7);
+        ctx.fillStyle = '#f2f7ff'; ctx.fillRect(x - 7, y - 7, 6, 4);
+      }
+      function drawPxCoal(x, y) {
+        ctx.fillStyle = '#050711'; ctx.fillRect(x - 11, y - 11, 22, 22);
+        ctx.fillStyle = '#262b3b'; ctx.fillRect(x - 9, y - 9, 18, 18);
+        ctx.fillStyle = '#ff4769'; ctx.fillRect(x - 5, y - 3, 10, 6);
+        ctx.fillStyle = '#ffd147'; ctx.fillRect(x - 2, y - 1, 4, 3);
+      }
+
+      let lastTs = 0, spawnAcc = 0, windAcc = 0, windOffset = 0;
+      function loop(ts) {
+        if (!alive) return;
+        const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : (1 / 60);
+        lastTs = ts || 0;
+        const step = dt * 60;
+        tick += step;
+        spawnAcc += step;
+        windAcc += step;
+        windOffset += wind * 3 * step;
+        if (keys.l) bucketX = Math.max(24, bucketX - 6 * step);
+        if (keys.r) bucketX = Math.min(canvas.width - 24, bucketX + 6 * step);
+
+        if (windAcc >= 210) {
+          windAcc = 0;
+          wind = (Math.random() * 2 - 1) * 1.05;
+          setGameRoast(wind > 0.25 ? 'WIND SHIFTING RIGHT ▶▶' : wind < -0.25 ? '◀◀ WIND SHIFTING LEFT' : 'WIND CALMED');
+        }
+
+        const spawnRate = Math.max(22, 34 - Math.floor(score * 0.85));
+        if (spawnAcc >= spawnRate) {
+          spawnAcc = 0;
+          items.push({
+            x: 24 + Math.random() * (canvas.width - 48),
+            y: -12,
+            vy: 2.5 + score * 0.12 + Math.random() * 1.0,
+            coal: Math.random() < 0.42
+          });
+        }
+
+        ctx.fillStyle = '#080d1a';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = 'rgba(72,229,255,0.16)';
+        for (let i = 0; i < 6; i++) {
+          const wy = i * 42 + 12;
+          const wx = ((windOffset + i * 70) % 380 + 380) % 380 - 20;
+          ctx.fillRect(wx, wy, 18, 2);
+        }
+
+        ctx.fillStyle = '#050711'; ctx.fillRect(bucketX - 24, canvas.height - 28, 48, 20);
+        ctx.fillStyle = '#48e5ff'; ctx.fillRect(bucketX - 22, canvas.height - 26, 44, 10);
+        ctx.fillStyle = '#128ea8'; ctx.fillRect(bucketX - 18, canvas.height - 16, 36, 6);
+        ctx.fillStyle = '#f2f7ff'; ctx.fillRect(bucketX - 20, canvas.height - 24, 12, 3);
+
+        items = items.filter(it => {
+          if (!alive) return false;
+          it.y += it.vy * step;
+          it.x = Math.max(14, Math.min(canvas.width - 14, it.x + wind * 0.55 * step));
+          if (it.coal) drawPxCoal(it.x, it.y); else drawPxIce(it.x, it.y);
+
+          if (it.y >= canvas.height - 34 && it.y <= canvas.height - 6 && Math.abs(it.x - bucketX) < 30) {
+            if (it.coal) {
+              hp--; score = Math.max(0, score - 1); sfxFail();
+              setGameHearts(hp, 3);
+              setGameRoast('HOT COAL!! -1 ICE & -1 HP!');
+            } else {
+              score++; chipTone(480 + score * 55, 0.06, 'square', 0.045);
+              if (score >= 12) { alive = false; setTimeout(handleGameWin, 220); }
+            }
+            setGameStatus(`ICE: ${score}/12 | MISS: ${misses}/3 | W:${wind > 0.2 ? '▶' : wind < -0.2 ? '◀' : '-'}`);
+            if (hp <= 0 && alive) { alive = false; handleGameLoss('catch', 'BUCKET MELTED! STOP CATCHING COAL.', startCatchGame, body); }
+            return false;
+          }
+
+          if (it.y > canvas.height + 16) {
+            if (!it.coal) {
+              misses++;
+              if (misses >= 3) {
+                misses = 0; hp--; sfxFail();
+                setGameHearts(hp, 3);
+                setGameRoast('3 ICE CUBES DROPPED! -1 HP!');
+                if (hp <= 0 && alive) { alive = false; handleGameLoss('catch', 'TOO MANY DROPPED CUBES!', startCatchGame, body); }
+              }
+              setGameStatus(`ICE: ${score}/12 | MISS: ${misses}/3 | W:${wind > 0.2 ? '▶' : wind < -0.2 ? '◀' : '-'}`);
+            }
+            return false;
+          }
+          return true;
+        });
+
+        if (alive) rafId = requestAnimationFrame(loop);
+      }
+      rafId = requestAnimationFrame(loop);
+
+      gameCleanup = () => {
+        alive = false;
+        cancelAnimationFrame(rafId);
+        window.removeEventListener('keydown', kd);
+        window.removeEventListener('keyup', ku);
+      };
+    }
+
+    // =========================================================================
+    // GAME 5 (BRUTAL): 4×4 FIX THE AIR DUCT
+    // =========================================================================
+    function startPipeGame(body) {
+      const N = 1, E = 2, S = 4, W = 8;
+      const solved = [
+        W|S, W|E, S|E, W|S,
+        N|E, W|S, S|N, N|S,
+        E|S, N|W, S|N, N|S,
+        N|E, W|E, W|N, N|E
+      ];
+
+      const rotCW = m => ((m << 1) | (m >> 3)) & 15;
+      let tiles = solved.map(m => {
+        let x = m;
+        for (let i = 0, k = 1 + Math.floor(Math.random() * 3); i < k; i++) x = rotCW(x);
+        return x;
+      });
+
+      let rotsLeft = 52, timeLeft = 100, alive = true;
+      setGameHearts(1, 1);
+      setGameStatus(`4×4 DUCT | ROT:${rotsLeft} | T:${timeLeft}S`);
+
+      const row = document.createElement('div');
+      row.className = 'flex items-center gap-1-5';
+      const fanLbl = document.createElement('div');
+      fanLbl.className = 'flex flex-col items-center text-9 text-cyan font-black';
+      fanLbl.innerHTML = `${spriteSvg('fan', 22, 'anim-spin-slow')}<span>IN▶</span>`;
+      const outLbl = document.createElement('div');
+      outLbl.className = 'flex flex-col items-center text-9 text-mint font-black';
+      outLbl.innerHTML = `${spriteSvg('wind', 22)}<span>▶OUT</span>`;
+
+      const grid = document.createElement('div');
+      grid.className = 'grid grid-4 gap-1 px-well p-1-5';
+      row.appendChild(fanLbl); row.appendChild(grid); row.appendChild(outLbl);
+      body.appendChild(row);
+
+      const timer = setInterval(() => {
+        if (!alive) return;
+        timeLeft--;
+        setGameStatus(`4×4 DUCT | ROT:${rotsLeft} | T:${timeLeft}S`);
+        if (timeLeft <= 0) {
+          alive = false;
+          handleGameLoss('pipes', 'TIME UP! ROOM IS NOW A SAUNA.', startPipeGame, body);
+        }
+      }, 1000);
+
+      function flow() {
+        const vis = new Set();
+        if (!(tiles[0] & W)) return vis;
+        const q = [0]; vis.add(0);
+        const dirs = [{ b: N, o: S, dr: -1, dc: 0 }, { b: E, o: W, dr: 0, dc: 1 }, { b: S, o: N, dr: 1, dc: 0 }, { b: W, o: E, dr: 0, dc: -1 }];
+        while (q.length) {
+          const cur = q.shift(), r = Math.floor(cur / 4), c = cur % 4;
+          for (const d of dirs) {
+            if (!(tiles[cur] & d.b)) continue;
+            const nr = r + d.dr, nc = c + d.dc;
+            if (nr < 0 || nr > 3 || nc < 0 || nc > 3) continue;
+            const nxt = nr * 4 + nc;
+            if (!vis.has(nxt) && (tiles[nxt] & d.o)) { vis.add(nxt); q.push(nxt); }
+          }
+        }
+        return vis;
+      }
+
+      function ductSvg(mask, on) {
+        const col = on ? '#48e5ff' : '#4a5c85', inner = on ? '#b5f6ff' : '#7186b3';
+        let p = `<rect x="4" y="4" width="4" height="4" fill="${col}"/>`;
+        if (mask & N) p += `<rect x="4" y="0" width="4" height="6" fill="${col}"/><rect x="5" y="0" width="2" height="5" fill="${inner}"/>`;
+        if (mask & E) p += `<rect x="6" y="4" width="6" height="4" fill="${col}"/><rect x="7" y="5" width="5" height="2" fill="${inner}"/>`;
+        if (mask & S) p += `<rect x="4" y="6" width="4" height="6" fill="${col}"/><rect x="5" y="7" width="2" height="5" fill="${inner}"/>`;
+        if (mask & W) p += `<rect x="0" y="4" width="6" height="4" fill="${col}"/><rect x="0" y="5" width="5" height="2" fill="${inner}"/>`;
+        p += `<rect x="5" y="5" width="2" height="2" fill="${inner}"/>`;
+        return `<svg viewBox="0 0 12 12" class="pipe-svg" shape-rendering="crispEdges">${p}</svg>`;
+      }
+
+      function render() {
+        const lit = flow();
+        grid.innerHTML = '';
+        tiles.forEach((m, idx) => {
+          const on = lit.has(idx);
+          const b = document.createElement('button');
+          b.className = 'pipe-cell';
+          b.style.backgroundColor = on ? '#0e2d3d' : '#1a2442';
+          if (idx === 0) b.style.outline = '2px solid #48e5ff';
+          if (idx === 15) b.style.outline = '2px solid #4dff88';
+          b.innerHTML = ductSvg(m, on);
+          b.onclick = () => {
+            if (!alive) return;
+            tiles[idx] = rotCW(tiles[idx]);
+            rotsLeft--;
+            chipTone(300 + idx * 18, 0.04, 'square', 0.035);
+            setGameStatus(`4×4 DUCT | ROT:${rotsLeft} | T:${timeLeft}S`);
+            render();
+            const nl = flow();
+            if (nl.has(15) && (tiles[15] & E)) {
+              alive = false; clearInterval(timer);
+              setGameRoast('AIRFLOW RESTORED! CERTIFIED DUCT LEGEND!');
+              setTimeout(handleGameWin, 380);
+            } else if (rotsLeft <= 0) {
+              alive = false;
+              handleGameLoss('pipes', 'OUT OF ROTATIONS! TOO MUCH SPINNING.', startPipeGame, body);
+            }
+          };
+          grid.appendChild(b);
+        });
+      }
+      render();
+      gameCleanup = () => { alive = false; clearInterval(timer); };
+    }
+
+    // =========================================================================
+    // GAME 6 (HARD): REFLEX FREEZE
+    // =========================================================================
+    function startReflexGame(body) {
+      let hits = 0, hp = 3, isBlue = false, blueStart = 0, timerId = null, alive = true;
+      const decoys = [
+        { bg: '#ff4769', txt: 'WAIT!' },
+        { bg: '#ffd147', txt: 'NOPE!' },
+        { bg: '#16b394', txt: 'TEAL!' },
+        { bg: '#6c35b8', txt: 'INDIGO' },
+        { bg: '#4dff88', txt: 'ALMOST' },
+        { bg: '#ff8c2e', txt: 'HEAT!' }
+      ];
+
+      setGameHearts(hp, 3);
+      setGameStatus(`CLICK ROYAL BLUE ONLY! [${hits}/5]`);
+
+      const pad = document.createElement('button');
+      pad.className = 'reflex-pad';
+      body.appendChild(pad);
+
+      function cycle() {
+        if (!alive) return;
+        clearTimeout(timerId);
+        if (Math.random() < 0.30) {
+          isBlue = true; blueStart = Date.now();
+          pad.style.backgroundColor = '#2575ff'; pad.style.color = '#f2f7ff'; pad.textContent = 'BLUE! HIT!';
+          timerId = setTimeout(cycle, 700);
+        } else {
+          isBlue = false;
+          const d = pick(decoys);
+          pad.style.backgroundColor = d.bg; pad.style.color = '#050711'; pad.textContent = d.txt;
+          timerId = setTimeout(cycle, 360 + Math.random() * 290);
+        }
+      }
+
+      pad.onclick = () => {
+        if (!alive) return;
+        if (isBlue) {
+          const ms = Date.now() - blueStart;
+          hits++;
+          chipTone(620 + hits * 110, 0.08, 'square', 0.05);
+          setGameRoast(`${ms}MS! ${ms < 360 ? 'PRO GAMER!' : 'BARELY IN TIME!'}`);
+          setGameStatus(`CLICK ROYAL BLUE ONLY! [${hits}/5]`);
+          if (hits >= 5) { alive = false; clearTimeout(timerId); setTimeout(handleGameWin, 280); return; }
+          cycle();
+        } else {
+          hp--; hits = Math.max(0, hits - 1); sfxFail();
+          setGameHearts(hp, 3);
+          setGameStatus(`CLICK ROYAL BLUE ONLY! [${hits}/5]`);
+          setGameRoast('NOT ROYAL BLUE! -1 HIT & -1 HP!');
+          pad.classList.remove('anim-shake'); void pad.offsetWidth; pad.classList.add('anim-shake');
+          if (hp <= 0) { alive = false; handleGameLoss('reflex', '0 HP! TOO IMPULSIVE FOR COLD AIR.', startReflexGame, body); }
+        }
+      };
+
+      cycle();
+      gameCleanup = () => { alive = false; clearTimeout(timerId); };
+    }
+
+    // =========================================================================
+    // GAME 7 (BRUTAL): MERGE THE TEMPERATURES (Target 128°)
+    // =========================================================================
+    function startMergeGame(body) {
+      const TARGET = 128;
+      let grid = Array(16).fill(0), movesLeft = 140, timeLeft = 180, alive = true;
+      addTile(); addTile();
+
+      setGameHearts(1, 1);
+      setGameStatus(`GOAL:${TARGET}° | M:${movesLeft} | T:${timeLeft}S`);
+
+      const wrap = document.createElement('div');
+      wrap.className = 'flex flex-col items-center gap-2-5 w-full';
+
+      const boardEl = document.createElement('div');
+      boardEl.className = 'grid grid-4 gap-1-5 px-well p-2 w-full touch-none';
+      boardEl.style.maxWidth = '290px';
+      wrap.appendChild(boardEl);
+
+      const ctrlRow = document.createElement('div');
+      ctrlRow.className = 'flex items-center gap-4';
+      const dpad = document.createElement('div');
+      dpad.className = 'grid grid-3 gap-1';
+      dpad.innerHTML = `
+        <div></div>
+        <button data-dir="up" class="px-btn px-btn-slate dpad-btn">▲</button>
+        <div></div>
+        <button data-dir="left" class="px-btn px-btn-slate dpad-btn">◀</button>
+        <button data-dir="down" class="px-btn px-btn-slate dpad-btn">▼</button>
+        <button data-dir="right" class="px-btn px-btn-slate dpad-btn">▶</button>
+      `;
+      dpad.querySelectorAll('button').forEach(b => b.onclick = () => move(b.dataset.dir));
+
+      const fakeUndo = document.createElement('button');
+      fakeUndo.className = 'px-btn px-btn-red px-2-5 py-2 text-10';
+      fakeUndo.textContent = 'UNDO (NO)';
+      fakeUndo.onclick = () => { sfxFail(); setGameRoast('I SAID NO UNDO. LIVE WITH YOUR CHOICES.'); };
+
+      ctrlRow.appendChild(dpad); ctrlRow.appendChild(fakeUndo);
+      wrap.appendChild(ctrlRow);
+      body.appendChild(wrap);
+
+      const timer = setInterval(() => {
+        if (!alive) return;
+        timeLeft--;
+        setGameStatus(`GOAL:${TARGET}° | M:${movesLeft} | T:${timeLeft}S`);
+        if (timeLeft <= 0) { alive = false; handleGameLoss('merge', 'TIME UP! THERMOSTAT FELL ASLEEP.', startMergeGame, body); }
+      }, 1000);
+
+      function addTile() {
+        const emp = grid.map((v, i) => v === 0 ? i : -1).filter(i => i >= 0);
+        if (emp.length) grid[emp[Math.floor(Math.random() * emp.length)]] = Math.random() < 0.88 ? 2 : 4;
+      }
+
+      function slideLine(line) {
+        let a = line.filter(v => v !== 0);
+        for (let i = 0; i < a.length - 1; i++) {
+          if (a[i] === a[i + 1]) { a[i] *= 2; a[i + 1] = 0; chipTone(340 + a[i] * 4, 0.05, 'square', 0.04); }
+        }
+        a = a.filter(v => v !== 0);
+        while (a.length < 4) a.push(0);
+        return a;
+      }
+
+      function hasMove() {
+        if (grid.includes(0)) return true;
+        for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+          const v = grid[r * 4 + c];
+          if (c < 3 && grid[r * 4 + c + 1] === v) return true;
+          if (r < 3 && grid[(r + 1) * 4 + c] === v) return true;
+        }
+        return false;
+      }
+
+      function move(dir) {
+        if (!alive) return;
+        const prev = grid.join(',');
+        for (let i = 0; i < 4; i++) {
+          if (dir === 'left') { const r = slideLine([grid[i*4], grid[i*4+1], grid[i*4+2], grid[i*4+3]]); for (let c = 0; c < 4; c++) grid[i*4+c] = r[c]; }
+          else if (dir === 'right') { const r = slideLine([grid[i*4+3], grid[i*4+2], grid[i*4+1], grid[i*4]]).reverse(); for (let c = 0; c < 4; c++) grid[i*4+c] = r[c]; }
+          else if (dir === 'up') { const r = slideLine([grid[i], grid[i+4], grid[i+8], grid[i+12]]); for (let c = 0; c < 4; c++) grid[c*4+i] = r[c]; }
+          else if (dir === 'down') { const r = slideLine([grid[i+12], grid[i+8], grid[i+4], grid[i]]).reverse(); for (let c = 0; c < 4; c++) grid[c*4+i] = r[c]; }
+        }
+        if (grid.join(',') !== prev) {
+          movesLeft--; addTile(); render();
+          setGameStatus(`GOAL:${TARGET}° | M:${movesLeft} | T:${timeLeft}S`);
+          if (Math.max(...grid) >= TARGET) {
+            alive = false; clearInterval(timer);
+            setGameRoast(`HIT ${TARGET}°! LEGENDARY BRAINPOWER.`);
+            setTimeout(handleGameWin, 320);
+          } else if (!hasMove()) {
+            alive = false; handleGameLoss('merge', 'DEADLOCKED! ZERO MOVES LEFT.', startMergeGame, body);
+          } else if (movesLeft <= 0) {
+            alive = false; handleGameLoss('merge', 'OUT OF MOVES! TRY CORNER STRATEGY.', startMergeGame, body);
+          }
+        }
+      }
+
+      let sx = 0, sy = 0;
+      boardEl.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; });
+      boardEl.addEventListener('pointerup', e => {
+        const dx = e.clientX - sx, dy = e.clientY - sy;
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 20) return;
+        move(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
+      });
+
+      function render() {
+        boardEl.innerHTML = '';
+        grid.forEach(v => {
+          const d = document.createElement('div');
+          d.className = `merge-tile mt-${v <= 128 ? v : 128}`;
+          if (v > 0) d.style.boxShadow = 'inset 2px 2px 0 rgba(255,255,255,0.35), inset -2px -2px 0 rgba(0,0,0,0.3)';
+          d.textContent = v === 0 ? '' : `${v}°`;
+          boardEl.appendChild(d);
+        });
+      }
+
+      const kd = e => {
+        const m = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', a: 'left', d: 'right', w: 'up', s: 'down' };
+        if (m[e.key]) { e.preventDefault(); move(m[e.key]); }
+      };
+      window.addEventListener('keydown', kd);
+      render();
+      gameCleanup = () => { alive = false; clearInterval(timer); window.removeEventListener('keydown', kd); };
+    }
+
+    // =========================================================================
+    // GAME 8 (HARD): FIND THE MATCHING FAN — NO 10-WRONG LIMIT!
+    // =========================================================================
+    function startMemoryGame(body) {
+      const syms = ['fan', 'snow', 'sun', 'wind', 'ice', 'bolt'];
+      let deck = [...syms, ...syms].sort(() => Math.random() - 0.5);
+      let flipped = [], matched = new Set(), misses = 0, timeLeft = 45, lock = false, alive = true;
+
+      setGameHearts(1, 1);
+      setGameStatus(`PAIRS:0/6 | MISSES:0 | T:${timeLeft}S`);
+
+      const grid = document.createElement('div');
+      grid.className = 'grid grid-4 gap-2 w-full';
+      grid.style.maxWidth = '330px';
+      body.appendChild(grid);
+
+      const cards = deck.map((_, idx) => {
+        const b = document.createElement('button');
+        b.className = 'px-btn px-btn-slate mem-card';
+        b.textContent = '?';
+        b.onclick = () => flip(idx);
+        grid.appendChild(b);
+        return b;
+      });
+
+      const timer = setInterval(() => {
+        if (!alive) return;
+        timeLeft--;
+        setGameStatus(`PAIRS:${matched.size / 2}/6 | MISSES:${misses} | T:${timeLeft}S`);
+
+        // Every 12s swap two random unmatched face-down cards
+        if (timeLeft > 0 && timeLeft % 12 === 0 && !lock) {
+          const pool = [];
+          for (let i = 0; i < 12; i++) if (!matched.has(i) && !flipped.includes(i)) pool.push(i);
+          if (pool.length >= 2) {
+            const a = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+            const b = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+            [deck[a], deck[b]] = [deck[b], deck[a]];
+            [cards[a], cards[b]].forEach(c => {
+              c.classList.remove('anim-swap'); void c.offsetWidth; c.classList.add('anim-swap');
+            });
+            sfxSwap();
+            setGameRoast('GLITCH! 2 UNMATCHED CARDS SWAPPED PLACES!');
+          }
+        }
+
+        if (timeLeft <= 0) {
+          alive = false; lock = true;
+          handleGameLoss('memory', 'TIME UP! MEMORY NOT INCLUDED.', startMemoryGame, body);
+        }
+      }, 1000);
+
+      function flip(idx) {
+        if (!alive || lock || flipped.includes(idx) || matched.has(idx)) return;
+        chipTone(500, 0.05, 'square', 0.04);
+        flipped.push(idx);
+        cards[idx].className = 'px-btn px-btn-cyan mem-card';
+        cards[idx].innerHTML = spriteSvg(deck[idx], 26);
+
+        if (flipped.length === 2) {
+          lock = true;
+          const [a, b] = flipped;
+          if (deck[a] === deck[b]) {
+            matched.add(a); matched.add(b);
+            cards[a].className = cards[b].className = 'px-btn px-btn-mint mem-card';
+            flipped = []; lock = false;
+            chipTone(780, 0.1, 'square', 0.05);
+            setGameStatus(`PAIRS:${matched.size / 2}/6 | MISSES:${misses} | T:${timeLeft}S`);
+            if (matched.size === 12) { alive = false; clearInterval(timer); setTimeout(handleGameWin, 300); }
+          } else {
+            misses++;
+            sfxFail();
+            setGameStatus(`PAIRS:${matched.size / 2}/6 | MISSES:${misses} | T:${timeLeft}S`);
+            setGameRoast('NO MATCH! (NO LIMIT, JUST SHAME.)');
+            setTimeout(() => {
+              if (!alive) return;
+              cards[a].className = cards[b].className = 'px-btn px-btn-slate mem-card';
+              cards[a].textContent = cards[b].textContent = '?';
+              flipped = []; lock = false;
+            }, 460);
+          }
+        }
+      }
+
+      gameCleanup = () => { alive = false; clearInterval(timer); };
+    }
+
+    // =========================================================================
+    // BONUS BOSS #9: ARCTIC PENALTY SHOT (3 Goals in 6 Shots + Wind + Wall!)
+    // =========================================================================
+    function startGoalGame(body) {
+      let goals = 0, shotsLeft = 6, wind = 0.06, aimAngle = 0, aimDir = 1;
+      let goalieX = 180, goalieDir = 1, goalieSpeed = 3.2, wallX = 130, wallDir = 1;
+      let ball = { x: 180, y: 192, vx: 0, vy: 0, moving: false }, alive = true, rafId = 0;
+
+      const randomizeWind = () => { wind = (Math.random() < 0.5 ? -1 : 1) * (0.04 + Math.random() * 0.055); };
+      randomizeWind();
+
+      setGameHearts(shotsLeft, 6);
+      setGameStatus(`GOALS:${goals}/3 | SHOTS:${shotsLeft} | WIND:${wind > 0 ? '▶' : '◀'}${Math.abs(wind * 100).toFixed(0)}`);
+
+      const wrap = document.createElement('div');
+      wrap.className = 'flex flex-col items-center gap-2-5 w-full';
+      const canvas = document.createElement('canvas');
+      canvas.width = 360; canvas.height = 230;
+      canvas.className = 'px-canvas cursor-pointer';
+      wrap.appendChild(canvas);
+
+      const shootBtn = document.createElement('button');
+      shootBtn.className = 'px-btn px-btn-gold px-7 py-2-5 text-xs';
+      shootBtn.innerHTML = `${spriteSvg('ball', 16)}<span>KICK! [SPACE]</span>`;
+      wrap.appendChild(shootBtn);
+      body.appendChild(wrap);
+
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+
+      function kick() {
+        if (ball.moving || !alive) return;
+        chipTone(200, 0.07, 'square', 0.06);
+        ball.moving = true;
+        ball.vx = Math.sin(aimAngle) * 7.4;
+        ball.vy = -Math.cos(aimAngle) * 7.4;
+      }
+
+      shootBtn.onclick = kick;
+      canvas.onclick = kick;
+      const kd = e => { if (e.code === 'Space') { e.preventDefault(); kick(); } };
+      window.addEventListener('keydown', kd);
+
+      function nextShot(msg) {
+        shotsLeft--;
+        setGameHearts(shotsLeft, 6);
+        if (goals >= 3) { alive = false; setTimeout(handleGameWin, 350); return; }
+        if (shotsLeft <= 0 || shotsLeft < (3 - goals)) {
+          alive = false;
+          handleGameLoss('goal', `FINAL: ${goals}/3 GOALS. NO SETTINGS BEAMED!`, startGoalGame, body);
+          return;
+        }
+        randomizeWind();
+        goalieSpeed = 2.5 + goals * 0.65;
+        ball = { x: 180, y: 192, vx: 0, vy: 0, moving: false };
+        setGameRoast(msg);
+        setGameStatus(`GOALS:${goals}/3 | SHOTS:${shotsLeft} | WIND:${wind > 0 ? '▶' : '◀'}${Math.abs(wind * 100).toFixed(0)}`);
+      }
+
+      function drawGoalie(x, y) {
+        ctx.fillStyle = '#050711'; ctx.fillRect(x - 18, y - 12, 36, 20);
+        ctx.fillStyle = '#ff4769'; ctx.fillRect(x - 16, y - 10, 32, 16);
+        ctx.fillStyle = '#ffd147'; ctx.fillRect(x - 10, y - 6, 6, 5); ctx.fillRect(x + 4, y - 6, 6, 5);
+        ctx.fillStyle = '#050711'; ctx.fillRect(x - 8, y - 4, 2, 3); ctx.fillRect(x + 6, y - 4, 2, 3);
+      }
+
+      let lastTs = 0;
+      function loop(ts) {
+        if (!alive) return;
+        const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : (1 / 60);
+        lastTs = ts || 0;
+        const step = dt * 60;
+
+        goalieX += goalieDir * goalieSpeed * step;
+        if (goalieX > 236) { goalieX = 236; goalieDir = -1; }
+        if (goalieX < 124) { goalieX = 124; goalieDir = 1; }
+        if (Math.random() < 0.012 * step) goalieDir *= -1;
+
+        if (goals >= 1) {
+          wallX += wallDir * (1.5 + goals * 0.4) * step;
+          if (wallX > 246) { wallX = 246; wallDir = -1; }
+          if (wallX < 70) { wallX = 70; wallDir = 1; }
+        }
+
+        if (!ball.moving) {
+          aimAngle += aimDir * (0.036 + goals * 0.006) * step;
+          if (aimAngle > 0.62) { aimAngle = 0.62; aimDir = -1; }
+          if (aimAngle < -0.62) { aimAngle = -0.62; aimDir = 1; }
+        } else {
+          ball.vx += wind * step;
+          ball.x += ball.vx * step;
+          ball.y += ball.vy * step;
+
+          if (goals >= 1 && ball.y > 106 && ball.y < 126 && ball.x > wallX && ball.x < wallX + 46) {
+            sfxFail(); nextShot('SMACKED THE ICE WALL! ADJUST FOR WIND!');
+          } else if (ball.y < 54 && ball.y > 28 && Math.abs(ball.x - goalieX) < 22) {
+            sfxFail(); nextShot('SAVED BY FLAME GOALIE!');
+          } else if (ball.y <= 32) {
+            if (ball.x > 112 && ball.x < 248) {
+              goals++; chipTone(740, 0.14, 'square', 0.06);
+              nextShot(`GOAL #${goals}! ${goals < 3 ? 'ICE WALL SPEEDING UP!' : 'VICTORY!'}`);
+            } else {
+              sfxFail(); nextShot('WIDE! CHECK THE WIND ARROW!');
+            }
+          } else if (ball.x < 0 || ball.x > canvas.width) {
+            sfxFail(); nextShot('BLOWN OFF THE PITCH!');
+          }
+        }
+
+        for (let r = 0; r < 10; r++) {
+          ctx.fillStyle = r % 2 === 0 ? '#0d1a2b' : '#112238';
+          ctx.fillRect(0, r * 24, canvas.width, 24);
+        }
+
+        ctx.fillStyle = 'rgba(72,229,255,0.14)'; ctx.fillRect(112, 10, 136, 26);
+        ctx.strokeStyle = '#48e5ff'; ctx.lineWidth = 4; ctx.strokeRect(112, 10, 136, 26);
+
+        if (goals >= 1) {
+          ctx.fillStyle = '#050711'; ctx.fillRect(wallX - 2, 110, 50, 16);
+          ctx.fillStyle = '#48e5ff'; ctx.fillRect(wallX, 112, 46, 12);
+          ctx.fillStyle = '#f2f7ff'; ctx.fillRect(wallX + 2, 114, 16, 3);
+        }
+
+        drawGoalie(goalieX, 46);
+
+        if (!ball.moving) {
+          // Skill-fair curved wind preview: simulates only the first ~40% of flight
+          let px = ball.x, py = ball.y;
+          let pvx = Math.sin(aimAngle) * 7.4;
+          const pvy = -Math.cos(aimAngle) * 7.4;
+          for (let step = 1; step <= 10; step++) {
+            pvx += wind;
+            px += pvx;
+            py += pvy;
+            if (step % 2 === 0) {
+              ctx.fillStyle = step <= 6 ? '#4dff88' : '#48e5ff';
+              ctx.fillRect(px - 3, py - 3, 6, 6);
+            }
+          }
+        }
+
+        ctx.fillStyle = '#050711'; ctx.fillRect(ball.x - 10, ball.y - 10, 20, 20);
+        ctx.fillStyle = '#f2f7ff'; ctx.fillRect(ball.x - 8, ball.y - 8, 16, 16);
+        ctx.fillStyle = '#48e5ff'; ctx.fillRect(ball.x - 4, ball.y - 4, 8, 8);
+
+        if (alive) rafId = requestAnimationFrame(loop);
+      }
+      rafId = requestAnimationFrame(loop);
+
+      gameCleanup = () => { alive = false; cancelAnimationFrame(rafId); window.removeEventListener('keydown', kd); };
+    }
+
+    // =========================================================================
+    // POST-WIN ADJUSTMENT MODAL (Credit Guarded!)
+    // =========================================================================
+    let tempDraft = null;
+    function openAdjustModal(key) {
+      // Strict guard: NEVER allow adjusting without an earned credit!
+      if (state.credits[key] !== 1) return;
+
+      const modal = document.getElementById('adjust-modal');
+      const title = document.getElementById('adj-title');
+      const body = document.getElementById('adj-body');
+      tempDraft = { key };
+
+      if (key === 'tempStep') {
+        title.textContent = 'QUICK TEMP NUDGE';
+        tempDraft.val = state.tempC;
+        body.innerHTML = `
+          <div class="px-well p-3 flex items-center justify-between gap-2">
+            <button onclick="nudgeDraft(-1)" class="px-btn px-btn-slate btn-square-lg">−</button>
+            <div id="draft-val-lbl" class="text-xl font-black text-cyan">${fmtTemp(state.tempC)}</div>
+            <button onclick="nudgeDraft(1)" class="px-btn px-btn-slate btn-square-lg">+</button>
+          </div>`;
+      } else if (key === 'tempExact') {
+        title.textContent = 'EXACT TARGET TEMP';
+        tempDraft.val = state.tempC;
+        body.innerHTML = `
+          <div class="stack-3">
+            <div id="draft-val-lbl" class="text-center text-2xl font-black text-cyan">${fmtTemp(state.tempC)}</div>
+            <input type="range" min="16" max="30" step="0.5" value="${state.tempC}" class="px-slider"
+              oninput="tempDraft.val=parseFloat(this.value); document.getElementById('draft-val-lbl').textContent=fmtTemp(tempDraft.val);" />
+            <div class="flex justify-between text-11 font-bold text-muted">
+              <span>${fmtTemp(16)}</span><span>${fmtTemp(30)}</span>
+            </div>
+          </div>`;
+      } else if (key === 'fan') {
+        title.textContent = 'FAN SPEED';
+        tempDraft.val = state.fan;
+        body.innerHTML = choiceButtons(['SILENT', 'LOW', 'MEDIUM', 'HIGH', 'TURBO'], state.fan);
+      } else if (key === 'boost') {
+        title.textContent = 'CHILL BOOST';
+        tempDraft.val = state.boost;
+        body.innerHTML = choiceButtons(['ECO LEAF', 'STANDARD', 'ARCTIC'], state.boost);
+      } else if (key === 'mode') {
+        title.textContent = 'OPERATING MODE';
+        tempDraft.val = state.mode;
+        body.innerHTML = choiceButtons(['COOL', 'HEAT', 'DRY', 'FAN', 'AUTO'], state.mode);
+      } else if (key === 'swing') {
+        title.textContent = 'LOUVER TILT';
+        tempDraft.val = state.swing;
+        body.innerHTML = `
+          <div class="stack-3">
+            <div id="draft-val-lbl" class="text-center text-3xl font-black text-cyan">${state.swing}°</div>
+            <input type="range" min="0" max="90" step="1" value="${state.swing}" class="px-slider"
+              oninput="tempDraft.val=parseInt(this.value,10); document.getElementById('draft-val-lbl').textContent=tempDraft.val+'°';" />
+          </div>`;
+      } else if (key === 'timer') {
+        title.textContent = 'SHUTOFF TIMER (MIN)';
+        tempDraft.val = state.timer;
+        body.innerHTML = `
+          <input type="number" min="0" max="720" value="${state.timer}"
+            oninput="tempDraft.val=Math.max(0,Math.min(720,parseInt(this.value||'0',10)))"
+            class="px-number-input w-full px-4 py-3 text-center text-2xl" />
+          <p class="text-11 text-muted text-center uppercase">0 = ETERNAL. MAX = 720 MIN.</p>`;
+      } else if (key === 'sleep') {
+        title.textContent = 'SLEEP PROFILE';
+        tempDraft.val = state.sleepMode;
+        body.innerHTML = choiceButtons(['AWAKE', 'DROWSY', 'WHISPER', 'CRYO'], state.sleepMode);
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function nudgeDraft(delta) {
+      tempDraft.val = Math.max(16, Math.min(30, tempDraft.val + delta));
+      document.getElementById('draft-val-lbl').textContent = fmtTemp(tempDraft.val);
+    }
+
+    function choiceButtons(list, current) {
+      return `<div class="grid grid-2 gap-2">${list.map(item => `
+        <button onclick="selectDraftChoice('${item}', this)"
+          class="draft-opt px-btn ${item === current ? 'px-btn-cyan' : 'px-btn-slate'} py-2-5 px-2 text-xs">
+          ${item}
+        </button>`).join('')}</div>`;
+    }
+
+    function selectDraftChoice(val, btn) {
+      tempDraft.val = val;
+      document.querySelectorAll('.draft-opt').forEach(b => b.className = 'draft-opt px-btn px-btn-slate py-2-5 px-2 text-xs');
+      btn.className = 'draft-opt px-btn px-btn-cyan py-2-5 px-2 text-xs';
+    }
+
+    // Guilt-Trip Double Confirm (swaps YES/NO order ONCE per confirm!)
+    let confirmSwappedOnce = false;
+    function requestSaveConfirm() {
+      if (!tempDraft || state.credits[tempDraft.key] !== 1) return;
+      confirmSwappedOnce = false;
+      const row = document.getElementById('confirm-btn-row');
+      const yesBtn = document.getElementById('confirm-yes-btn');
+      const noBtn = document.getElementById('confirm-no-btn');
+      yesBtn.textContent = "YES, I'M HEARTLESS";
+      noBtn.textContent = 'NO, BE DECENT';
+      row.appendChild(yesBtn);
+      row.appendChild(noBtn);
+      const valText = (tempDraft.key === 'tempStep' || tempDraft.key === 'tempExact')
+        ? fmtTemp(tempDraft.val)
+        : (tempDraft.key === 'swing' ? `${tempDraft.val}°` : (tempDraft.key === 'timer' ? `${tempDraft.val} MIN` : tempDraft.val));
+      document.getElementById('confirm-msg').textContent =
+        `"REALLY LOCK IN ${valText}? POLAR BEAR #42 WILL REMEMBER THIS."`;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function swapConfirmOnce() {
+      if (confirmSwappedOnce) return;
+      confirmSwappedOnce = true;
+      const row = document.getElementById('confirm-btn-row');
+      const yesBtn = document.getElementById('confirm-yes-btn');
+      const noBtn = document.getElementById('confirm-no-btn');
+      // Swap visual order once on first hover, then stay still so clicking works reliably
+      row.appendChild(noBtn);
+      row.appendChild(yesBtn);
+      chipTone(330, 0.05, 'square', 0.04);
+    }
+
+    function confirmSaveNow() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+      commitAdjustment();
+    }
+
+    // INVARIANT: Canceling confirm modal does NOT consume the edit credit!
+    function cancelConfirmModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+      showToast('SAVED A BEAR?', 'CONFIRM CANCELED. YOUR 1 CREDIT IS STILL ACTIVE.');
+    }
+
+    // INVARIANT: Saving consumes the credit and immediately RE-LOCKS the setting!
+    function commitAdjustment() {
+      if (!tempDraft || state.credits[tempDraft.key] !== 1) return;
+      const k = tempDraft.key;
+      const v = tempDraft.val;
+
+      if (k === 'tempStep' || k === 'tempExact') state.tempC = v;
+      if (k === 'fan') state.fan = v;
+      if (k === 'boost') state.boost = v;
+      if (k === 'mode') state.mode = v;
+      if (k === 'swing') state.swing = v;
+      if (k === 'timer') state.timer = Math.max(0, Math.min(720, v));
+      if (k === 'sleep') state.sleepMode = v;
+
+      // Consume credit -> lock again!
+      state.credits[k] = 0;
+      state.totalChanges++;
+      tempDraft = null;
+
+      // Category H extreme reactions + Category G repeated-change reactions!
+      let reactionMood = 'judgy';
+      let reactionLine = null;
+      if ((k === 'tempStep' || k === 'tempExact') && state.tempC <= 17) {
+        reactionMood = 'cry'; reactionLine = '"PLANNING TO PRESERVE YOUR ORGANS?"';
+      } else if ((k === 'tempStep' || k === 'tempExact') && state.tempC >= 29) {
+        reactionMood = 'angry'; reactionLine = '"WELCOME TO THE SAHARA. POPULATION: YOU."';
+      } else if (k === 'fan' && state.fan === 'TURBO') {
+        reactionMood = 'cry'; reactionLine = '"PLEASE SECURE ALL LOOSE OBJECTS."';
+      } else if (k === 'fan' && state.fan === 'SILENT') {
+        reactionMood = 'sleep'; reactionLine = '"FINALLY. I CAN ENJOY MY DIGITAL SILENCE."';
+      } else if (k === 'timer' && state.timer >= 600) {
+        reactionMood = 'cry'; reactionLine = '"SO WE\'RE COOLING THE PLANET NOW?"';
+      } else if (k === 'sleep' && state.sleepMode !== 'AWAKE') {
+        reactionMood = 'sleep'; reactionLine = '"GOODNIGHT. DON\'T LET THE THERMAL BUGS BITE."';
+      } else if (state.totalChanges >= 2) {
+        reactionMood = state.totalChanges >= 5 ? 'angry' : 'judgy';
+        reactionLine = pick(DIALOGUE.repeatedEdit).replace('{N}', state.totalChanges);
+      }
+
+      if (reactionLine) setBestieMood(reactionMood, reactionLine);
+
+      // Hidden achievements!
+      if ((k === 'tempStep' || k === 'tempExact') && state.tempC <= 16.0) unlockAchievement('iceAge');
+      if (state.totalChanges >= 5) unlockAchievement('indecisive');
+      saveMemory();
+
+      document.getElementById('confirm-modal').classList.add('hidden');
+      document.getElementById('adjust-modal').classList.add('hidden');
+      updateMainUI();
+      renderSettingsCards();
+      showToast('SAVED & RE-LOCKED!', 'WIN AGAIN TO CHANGE THIS SETTING.');
+    }
+
+    // INVARIANT: Closing without saving DOES NOT consume the edit credit!
+    function closeAdjustModal() {
+      tempDraft = null;
+      document.getElementById('confirm-modal').classList.add('hidden');
+      document.getElementById('adjust-modal').classList.add('hidden');
+      showToast('CREDIT KEPT!', 'YOU CLOSED WITHOUT SAVING. 1 CREDIT STILL WAITING.');
+    }
+
+    // Eco Auto-Drift: idle on main hub with all modals closed sneaks +0.5°C warmer every 35s!
+    function anyModalOpen() {
+      return ['game-modal','adjust-modal','confirm-modal','fw-modal','victory-modal','eco-modal','ach-modal','picker-modal']
+        .some(id => !document.getElementById(id).classList.contains('hidden'));
+    }
+    let lastUserActionAt = Date.now();
+    ['pointerdown', 'keydown'].forEach(ev => window.addEventListener(ev, () => { lastUserActionAt = Date.now(); }, { passive: true }));
+    setInterval(() => {
+      if (!state.unit) return;
+      if (document.getElementById('screen-main').classList.contains('hidden')) return;
+      if (anyModalOpen()) return;
+      if (Date.now() - lastUserActionAt < 35000) return;
+      if (state.tempC >= 29.0) return;
+      lastUserActionAt = Date.now();
+      state.tempC = Math.min(30.0, state.tempC + 0.5);
+      updateMainUI();
+      renderSettingsCards();
+      chipTone(380, 0.08, 'triangle', 0.04);
+      setBestieMood('evil', `"ECO AUTO-DRIFT™! NUDGED UP TO ${fmtTemp(state.tempC)}. YOU LOOKED COMFY."`);
+      showToast('ECO AUTO-DRIFT™!', `NUDGED +0.5°C WARMER (${fmtTemp(state.tempC)}). WIN TO FIX!`);
+    }, 5000);
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function showScreen(id) {
+      ['screen-welcome', 'screen-power', 'screen-quiz', 'screen-main'].forEach(s => {
+        document.getElementById(s).classList.toggle('hidden', s !== id);
+      });
+    }
+
+    function resetEverything() {
+      clearRunningGame();
+      cancelPowerHold();
+      clearTimeout(fwTimer);
+      clearTimeout(bltTimer);
+      ['confirm-modal', 'fw-modal', 'adjust-modal', 'victory-modal', 'eco-modal', 'game-modal', 'ach-modal', 'picker-modal']
+        .forEach(id => document.getElementById(id).classList.add('hidden'));
+      // Reset current AC run while preserving Ozone Bestie's persistent memory & trophies!
+      state.unit = null;
+      state.dodgeCount = 0;
+      state.quizIndex = 0;
+      state.quizHearts = 3;
+      state.shameCount = 0;
+      state.streak = 0;
+      state.credits = {};
+      state.tempC = 22.0;
+      state.mode = 'COOL';
+      state.fan = 'MEDIUM';
+      state.boost = 'STANDARD';
+      state.swing = 45;
+      state.timer = 0;
+      state.sleepMode = 'AWAKE';
+      state.ambientC = 29.0;
+      tempDraft = null;
+      updateThermalFx();
+
+      const next = document.getElementById('welcome-next-btn');
+      next.disabled = true;
+      next.className = 'px-btn px-btn-slate w-full py-3-5 text-xs';
+      next.textContent = '[ PICK A UNIT TO INSERT COIN ]';
+      const welcomeLine = state.gamesLost >= 3
+        ? `"OH, IT'S YOU AGAIN. ${state.gamesLost} LOSSES IN MY MEMORY. WELCOME BACK."`
+        : pick(DIALOGUE.welcome);
+      document.getElementById('unit-quip-text').innerHTML = `<strong class="text-mint">OZONE BESTIE:</strong> ${welcomeLine}`;
+      setBestieMood(state.gamesLost >= 3 ? 'evil' : 'judgy');
+      renderUnitPicker();
+      showScreen('screen-welcome');
+    }
+
+    let toastT;
+    function showToast(title, msg) {
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-msg').textContent = msg;
+      const el = document.getElementById('toast');
+      el.classList.remove('hidden');
+      clearTimeout(toastT);
+      toastT = setTimeout(() => el.classList.add('hidden'), 3400);
+    }
+
+    function launchConfetti() {
+      const layer = document.getElementById('confetti-layer');
+      const cols = ['#48e5ff', '#4dff88', '#ffd147', '#ff4769', '#b77dff', '#f2f7ff'];
+      for (let i = 0; i < 24; i++) {
+        const p = document.createElement('div');
+        p.className = 'px-confetti';
+        p.style.left = `${Math.random() * 100}%`;
+        p.style.backgroundColor = cols[i % cols.length];
+        p.style.animationDelay = `${Math.random() * 0.2}s`;
+        layer.appendChild(p);
+        setTimeout(() => p.remove(), 1650);
+      }
+    }
+
+    // Boot
+    loadMemory();
+    renderPixelStars();
+    document.getElementById('hero-wordmark').innerHTML = renderBitmapWordmark('AEROCHILL-16');
+    const bootLine = state.gamesLost >= 3
+      ? `"OH, IT'S YOU AGAIN. I STILL REMEMBER YOUR ${state.gamesLost} LOSSES. WELCOME BACK."`
+      : pick(DIALOGUE.welcome);
+    document.getElementById('unit-quip-text').innerHTML = `<strong class="text-mint">OZONE BESTIE:</strong> ${bootLine}`;
+    document.getElementById('ach-count-label').textContent = `${Object.keys(state.achievements).length}/${ACHIEVEMENTS.length}`;
+    hydrateSprites();
+    renderUnitPicker();
+    bumpActivity();
+  </script>
+</body>
+</html>
